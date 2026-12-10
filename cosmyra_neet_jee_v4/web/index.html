@@ -76,7 +76,12 @@
   <script>
     window.addEventListener('flutter-first-frame', function () {
       var shell = document.getElementById('seo-landing-shell');
-      if (shell) shell.style.display = 'none';
+      if (shell) {
+        shell.style.position = 'fixed';
+        shell.style.inset = '0';
+        shell.style.zIndex = '-1';
+        shell.style.pointerEvents = 'none';
+      }
     });
   </script>
   <script src="flutter_bootstrap.js?v=20261010_230600" async></script>
