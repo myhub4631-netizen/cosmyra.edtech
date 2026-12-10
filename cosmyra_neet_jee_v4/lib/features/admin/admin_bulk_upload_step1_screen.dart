@@ -1490,7 +1490,7 @@ class _AdminBulkUploadStep1ScreenState extends State<AdminBulkUploadStep1Screen>
       if (['English', 'Hindi', 'Bilingual'].contains(lang)) _language = lang;
 
       final cond = (paper['conducting_body'] ?? paper['conductingBody'] ?? '').toString();
-      if (['NTA', 'CBSE', 'IIT', 'AIIMS', 'State Board', 'Cosmyra'].contains(cond)) {
+      if (['NTA', 'CBSE', 'IIT', 'AIIMS', 'State Board', 'neet-jee.in'].contains(cond)) {
         _conductingBody = cond;
       }
 
@@ -2477,7 +2477,7 @@ class _AdminBulkUploadStep1ScreenState extends State<AdminBulkUploadStep1Screen>
               ),
               const SizedBox(width: 12),
               const Text(
-                'Cosmyra Edu Admin',
+                'neet-jee.in Admin',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -4099,7 +4099,7 @@ class _AdminBulkUploadStep1ScreenState extends State<AdminBulkUploadStep1Screen>
                   _buildDropdownField(
                     label: 'Conducting Body *',
                     value: _conductingBody,
-                    items: ['NTA', 'CBSE', 'IIT', 'AIIMS', 'State Board', 'Cosmyra'],
+                    items: ['NTA', 'CBSE', 'IIT', 'AIIMS', 'State Board', 'neet-jee.in'],
                     onChanged: (val) => setState(() => _conductingBody = val!),
                   ),
                   _buildTextField(

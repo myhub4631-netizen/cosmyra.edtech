@@ -961,7 +961,7 @@ class _AdminPricingScreenState extends State<AdminPricingScreen> {
                 const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Cosmyra', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                    Text('neet-jee.in', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
                     Text('Admin Panel', style: TextStyle(color: Color(0xFF64748B), fontSize: 11)),
                   ],
                 ),
@@ -1919,7 +1919,7 @@ class _AdminPricingScreenState extends State<AdminPricingScreen> {
                               controller: upiPayeeCtrl,
                               decoration: const InputDecoration(
                                 labelText: 'Merchant / Payee Display Name',
-                                hintText: 'e.g. Cosmyra Edu Platform',
+                                hintText: 'e.g. neet-jee.in Platform',
                                 isDense: true,
                                 border: OutlineInputBorder(),
                               ),
@@ -3505,7 +3505,7 @@ class _PaymentGatewaysConfigCardState extends State<_PaymentGatewaysConfigCard> 
                           controller: _upiPayeeCtrl,
                           decoration: const InputDecoration(
                             labelText: 'Merchant / Payee Display Name',
-                            hintText: 'e.g. Cosmyra Edu Platform',
+                            hintText: 'e.g. neet-jee.in Platform',
                             isDense: true,
                             border: OutlineInputBorder(),
                             prefixIcon: Icon(Icons.store_rounded, size: 20),

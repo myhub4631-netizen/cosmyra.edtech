@@ -59,7 +59,7 @@ class _AdminBlogEditorScreenState extends State<AdminBlogEditorScreen> {
     _slugController = TextEditingController(text: p?.slug ?? '');
     _contentController = TextEditingController(text: p?.content ?? '');
     _excerptController = TextEditingController(text: p?.excerpt ?? '');
-    _authorController = TextEditingController(text: p?.authorName ?? 'Cosmyra Academic Team');
+    _authorController = TextEditingController(text: p?.authorName ?? 'neet-jee.in Academic Team');
     _tagsController = TextEditingController(text: p != null ? p.tags.join(', ') : '');
     _readTimeController = TextEditingController(text: (p?.readTimeMinutes ?? 5).toString());
     _featuredImageController = TextEditingController(text: p?.featuredImageUrl ?? '');
@@ -269,7 +269,7 @@ class _AdminBlogEditorScreenState extends State<AdminBlogEditorScreen> {
       status: finalStatus,
       categoryId: _selectedCategoryId,
       tags: tags,
-      authorName: _authorController.text.trim().isNotEmpty ? _authorController.text.trim() : 'Cosmyra Academic Team',
+      authorName: _authorController.text.trim().isNotEmpty ? _authorController.text.trim() : 'neet-jee.in Academic Team',
       seoTitle: _seoTitleController.text.trim().isNotEmpty ? _seoTitleController.text.trim() : null,
       metaDescription: _metaDescController.text.trim().isNotEmpty ? _metaDescController.text.trim() : null,
       canonicalUrl: _canonicalUrlController.text.trim().isNotEmpty ? _canonicalUrlController.text.trim() : null,
@@ -726,13 +726,13 @@ class _AdminBlogEditorScreenState extends State<AdminBlogEditorScreen> {
   Widget _buildSeoCard() {
     final displayTitle = _seoTitleController.text.trim().isNotEmpty
         ? _seoTitleController.text.trim()
-        : (_titleController.text.trim().isNotEmpty ? _titleController.text.trim() : 'Blog Title | Cosmyra NEET JEE Blog');
+        : (_titleController.text.trim().isNotEmpty ? _titleController.text.trim() : 'Blog Title | neet-jee.in Blog');
     final displaySlug = _slugController.text.trim().isNotEmpty ? _slugController.text.trim() : 'sample-blog-post';
     final displayDesc = _metaDescController.text.trim().isNotEmpty
         ? _metaDescController.text.trim()
         : (_excerptController.text.trim().isNotEmpty
             ? _excerptController.text.trim()
-            : 'Read our high-yield medical and engineering entrance prep guide, strategy breakdowns, and exam analysis on Cosmyra.');
+            : 'Read our high-yield medical and engineering entrance prep guide, strategy breakdowns, and exam analysis on neet-jee.in.');
 
     return Container(
       padding: const EdgeInsets.all(18),
@@ -789,7 +789,7 @@ class _AdminBlogEditorScreenState extends State<AdminBlogEditorScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Cosmyra NEET JEE Blog', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF202124))),
+                          const Text('neet-jee.in Blog', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF202124))),
                           Text('https://neet-jee.in/blog/$displaySlug', style: const TextStyle(fontSize: 11, color: Color(0xFF5F6368))),
                         ],
                       ),

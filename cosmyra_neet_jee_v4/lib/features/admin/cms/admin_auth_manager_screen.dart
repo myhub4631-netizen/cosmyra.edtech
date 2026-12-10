@@ -294,7 +294,7 @@ class _AdminAuthManagerScreenState extends State<AdminAuthManagerScreen> with Si
           children: [
             _buildSectionHeader('Login Page Text & Headlines', 'Customize page titles, hero text, and subtitle messages.'),
             const SizedBox(height: 16),
-            _buildTextField('Login Page Title', _loginTitleCtrl, 'e.g. Welcome to Cosmyra'),
+            _buildTextField('Login Page Title', _loginTitleCtrl, 'e.g. Welcome to neet-jee.in'),
             _buildTextField('Login Page Subtitle', _loginSubtitleCtrl, 'e.g. Your smarter way to prepare for NEET & JEE'),
             _buildTextField('Badge Text', _loginBadgeCtrl, 'e.g. NEET | JEE PREP'),
             const SizedBox(height: 24),
@@ -365,8 +365,8 @@ class _AdminAuthManagerScreenState extends State<AdminAuthManagerScreen> with Si
             _buildTextField('Sign In Button Text', _signinButtonCtrl, 'Log In'),
             _buildTextField('Signup Button Text', _signupButtonCtrl, 'Sign Up'),
             _buildTextField('Forgot Password Link Text', _forgotPasswordCtrl, 'Forgot Password?'),
-            _buildTextField('Terms & Privacy Text', _termsTextCtrl, 'I agree to Cosmyra\'s Terms of Service & Privacy Policy'),
-            _buildTextField('Footer Legal Statement', _footerTextCtrl, '© 2026 Cosmyra NEET | JEE. All rights reserved.'),
+            _buildTextField('Terms & Privacy Text', _termsTextCtrl, 'I agree to neet-jee.in\'s Terms of Service & Privacy Policy'),
+            _buildTextField('Footer Legal Statement', _footerTextCtrl, '© 2026 neet-jee.in. All rights reserved.'),
 
             const SizedBox(height: 32),
             _buildSectionHeader('Section Visibility Toggles', 'Enable or disable optional Auth elements with safety guards.'),

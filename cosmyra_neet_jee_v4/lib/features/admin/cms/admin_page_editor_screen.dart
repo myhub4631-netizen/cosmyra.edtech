@@ -174,7 +174,7 @@ class _AdminPageEditorScreenState extends State<AdminPageEditorScreen> with Sing
       schemaJsonLd: _schemaJsonLdController.text.trim().isNotEmpty ? _schemaJsonLdController.text.trim() : null,
       featuredImageUrl: _featuredImageController.text.trim().isNotEmpty ? _featuredImageController.text.trim() : null,
       isSystem: _isSystem,
-      authorName: widget.pageToEdit?.authorName ?? 'Cosmyra Admin',
+      authorName: widget.pageToEdit?.authorName ?? 'neet-jee.in Admin',
       createdAt: widget.pageToEdit?.createdAt ?? DateTime.now(),
       updatedAt: DateTime.now(),
       publishedAt: finalStatus == 'published' ? (widget.pageToEdit?.publishedAt ?? DateTime.now()) : null,
@@ -504,11 +504,11 @@ class _AdminPageEditorScreenState extends State<AdminPageEditorScreen> with Sing
   Widget _buildSeoCard() {
     final displayTitle = _seoTitleController.text.trim().isNotEmpty
         ? _seoTitleController.text.trim()
-        : (_titleController.text.trim().isNotEmpty ? _titleController.text.trim() : 'Page Title | Cosmyra NEET JEE');
+        : (_titleController.text.trim().isNotEmpty ? _titleController.text.trim() : 'Page Title | neet-jee.in');
     final displaySlug = _slugController.text.trim().isNotEmpty ? _slugController.text.trim() : 'sample-slug';
     final displayDesc = _metaDescController.text.trim().isNotEmpty
         ? _metaDescController.text.trim()
-        : 'Cosmyra NEET JEE preparation platform offers mock tests, test series, and comprehensive study notes for medical and engineering entrance exams.';
+        : 'neet-jee.in preparation platform offers mock tests, test series, and comprehensive study notes for medical and engineering entrance exams.';
 
     return Container(
       padding: const EdgeInsets.all(18),
@@ -565,7 +565,7 @@ class _AdminPageEditorScreenState extends State<AdminPageEditorScreen> with Sing
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Cosmyra NEET JEE', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF202124))),
+                          const Text('neet-jee.in', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF202124))),
                           Text('https://neet-jee.in/pages/$displaySlug', style: const TextStyle(fontSize: 11, color: Color(0xFF5F6368))),
                         ],
                       ),

@@ -18,7 +18,7 @@ class BrevoEmailService {
     'BREVO_SENDER_EMAIL',
     defaultValue: 'info@neet-jee.in',
   );
-  String _senderName = 'Cosmyra Edu | NEET & JEE';
+  String _senderName = 'neet-jee.in | NEET & JEE';
 
   String get apiKey => _apiKey;
   String get senderEmail => _senderEmail;
@@ -52,7 +52,7 @@ class BrevoEmailService {
       final prefs = await SharedPreferences.getInstance();
       _apiKey = prefs.getString('brevo_api_key') ?? _apiKey;
       _senderEmail = prefs.getString('brevo_sender_email') ?? 'info@neet-jee.in';
-      _senderName = prefs.getString('brevo_sender_name') ?? 'Cosmyra Edu | NEET & JEE';
+      _senderName = prefs.getString('brevo_sender_name') ?? 'neet-jee.in | NEET & JEE';
     } catch (e) {
       debugPrint('Brevo config load notice: $e');
     }
@@ -165,15 +165,15 @@ class BrevoEmailService {
 <body>
   <div class="container">
     <div class="header">
-      <h1>Cosmyra Edu</h1>
+      <h1>neet-jee.in</h1>
       <p>NEET & JEE Smart Test Series & Analytics</p>
     </div>
     <div class="content">
       $bodyHtml
     </div>
     <div class="footer">
-      <p>© ${DateTime.now().year} Cosmyra Edu Inc. All rights reserved.</p>
-      <p>Need help? Contact us at <a href="mailto:cosmyra.in@gmail.com">cosmyra.in@gmail.com</a></p>
+      <p>© ${DateTime.now().year} neet-jee.in All rights reserved.</p>
+      <p>Need help? Contact us at <a href="mailto:support@neet-jee.in">support@neet-jee.in</a></p>
     </div>
   </div>
 </body>
@@ -184,7 +184,7 @@ class BrevoEmailService {
   /// 1. Account Creation / Welcome Email Template
   String buildWelcomeEmailHtml({required String userName, required String email}) {
     final body = '''
-<h2>Welcome to Cosmyra Edu, $userName! 👋</h2>
+<h2>Welcome to neet-jee.in, $userName! 👋</h2>
 <p>We're thrilled to have you join India's premier NEET & JEE preparation engine!</p>
 
 <div class="card-box">
@@ -202,10 +202,10 @@ class BrevoEmailService {
 </ul>
 
 <div style="text-align: center;">
-  <a href="https://cosmyra.edu/dashboard" class="btn">Start Your First Test Now 🎯</a>
+  <a href="https://neet-jee.in/dashboard" class="btn">Start Your First Test Now 🎯</a>
 </div>
 ''';
-    return _wrapHtmlTemplate(title: 'Welcome to Cosmyra Edu', bodyHtml: body);
+    return _wrapHtmlTemplate(title: 'Welcome to neet-jee.in', bodyHtml: body);
   }
 
   /// 2. Order Placed / Purchase Confirmation Template
@@ -236,7 +236,7 @@ class BrevoEmailService {
 <div class="badge">Payment Successful</div>
 <h2>Order Confirmation 🎉</h2>
 <p>Hi $userName,</p>
-<p>Thank you for purchasing on Cosmyra Edu! Your order has been placed and instant access has been granted to your account.</p>
+<p>Thank you for purchasing on neet-jee.in! Your order has been placed and instant access has been granted to your account.</p>
 
 <div class="card-box">
   <p style="margin:0 0 12px 0;"><strong>Order ID:</strong> $orderId</p>
@@ -253,7 +253,7 @@ class BrevoEmailService {
 </div>
 
 <div style="text-align: center;">
-  <a href="https://cosmyra.edu/my-tests" class="btn">Access Your Courses & Tests Now 📚</a>
+  <a href="https://neet-jee.in/my-tests" class="btn">Access Your Courses & Tests Now 📚</a>
 </div>
 ''';
     return _wrapHtmlTemplate(title: 'Order Confirmation #$orderId', bodyHtml: body);
@@ -271,7 +271,7 @@ class BrevoEmailService {
 <div class="badge" style="background:#FEF3C7; color:#D97706;">Action Required</div>
 <h2>Payment Due Reminder 💳</h2>
 <p>Hi $userName,</p>
-<p>You have a pending order/payment for <strong>$title</strong> on Cosmyra Edu.</p>
+<p>You have a pending order/payment for <strong>$title</strong> on neet-jee.in.</p>
 
 <div class="card-box" style="border-left: 4px solid #F59E0B;">
   <p style="margin:4px 0;"><strong>Order ID:</strong> $orderId</p>
@@ -283,7 +283,7 @@ class BrevoEmailService {
 <p>Complete your payment now to ensure uninterrupted access to test series and solutions.</p>
 
 <div style="text-align: center;">
-  <a href="https://cosmyra.edu/checkout?order_id=$orderId" class="btn" style="background:#F59E0B;">Complete Payment Now 💳</a>
+  <a href="https://neet-jee.in/checkout?order_id=$orderId" class="btn" style="background:#F59E0B;">Complete Payment Now 💳</a>
 </div>
 ''';
     return _wrapHtmlTemplate(title: 'Payment Due Notice for $orderId', bodyHtml: body);
@@ -299,7 +299,7 @@ class BrevoEmailService {
 <div class="badge" style="background:#FEE2E2; color:#EF4444;">Security Alert</div>
 <h2>Password Reset Request 🔐</h2>
 <p>Hi $userName,</p>
-<p>We received a request to reset your password for your Cosmyra Edu account.</p>
+<p>We received a request to reset your password for your neet-jee.in account.</p>
 
 <div class="card-box" style="text-align:center;">
   <p style="margin:0; font-size:14px; color:#64748B;">Your Verification OTP Code:</p>
@@ -315,7 +315,7 @@ ${resetLink != null ? '''
 
 <p style="font-size:13px; color:#64748B;">If you did not request this password reset, please ignore this email or contact support immediately.</p>
 ''';
-    return _wrapHtmlTemplate(title: 'Reset Your Cosmyra Edu Password', bodyHtml: body);
+    return _wrapHtmlTemplate(title: 'Reset Your neet-jee.in Password', bodyHtml: body);
   }
 
   /// 5. Add to Cart & Abandoned Cart Recovery Template
@@ -323,7 +323,7 @@ ${resetLink != null ? '''
     required String userName,
     required List<Map<String, dynamic>> items,
     required double subtotal,
-    String couponCode = 'COSMYRA20',
+    String couponCode = 'NEETJEE20',
   }) {
     String itemsListHtml = '';
     for (var item in items) {
@@ -340,7 +340,7 @@ ${resetLink != null ? '''
 <div class="badge" style="background:#E0E7FF; color:#4F46E5;">Cart Reminder</div>
 <h2>You left items in your cart! 🛒</h2>
 <p>Hi $userName,</p>
-<p>Your preparation boost is waiting! You left the following items in your Cosmyra Edu cart:</p>
+<p>Your preparation boost is waiting! You left the following items in your neet-jee.in cart:</p>
 
 <div class="card-box">
   $itemsListHtml
@@ -353,7 +353,7 @@ ${resetLink != null ? '''
 </div>
 
 <div style="text-align: center;">
-  <a href="https://cosmyra.edu/cart" class="btn">Return to Cart & Complete Order 🛒</a>
+  <a href="https://neet-jee.in/cart" class="btn">Return to Cart & Complete Order 🛒</a>
 </div>
 ''';
     return _wrapHtmlTemplate(title: 'Did you forget something in your cart?', bodyHtml: body);
@@ -398,7 +398,7 @@ ${resetLink != null ? '''
     return sendTransactionalEmail(
       recipientEmail: recipientEmail,
       recipientName: userName,
-      subject: 'Welcome to Cosmyra Edu! 🎯',
+      subject: 'Welcome to neet-jee.in! 🎯',
       htmlContent: html,
     );
   }
@@ -422,7 +422,7 @@ ${resetLink != null ? '''
     return sendTransactionalEmail(
       recipientEmail: recipientEmail,
       recipientName: userName,
-      subject: 'Order Confirmation #$orderId - Cosmyra Edu 🎉',
+      subject: 'Order Confirmation #$orderId - neet-jee.in 🎉',
       htmlContent: html,
     );
   }
@@ -466,7 +466,7 @@ ${resetLink != null ? '''
     return sendTransactionalEmail(
       recipientEmail: recipientEmail,
       recipientName: userName,
-      subject: 'Reset Your Cosmyra Edu Password 🔐',
+      subject: 'Reset Your neet-jee.in Password 🔐',
       htmlContent: html,
     );
   }
@@ -477,7 +477,7 @@ ${resetLink != null ? '''
     required String userName,
     required List<Map<String, dynamic>> items,
     required double subtotal,
-    String couponCode = 'COSMYRA20',
+    String couponCode = 'NEETJEE20',
   }) async {
     final html = buildCartRecoveryEmailHtml(
       userName: userName,
@@ -513,7 +513,7 @@ ${resetLink != null ? '''
     return sendTransactionalEmail(
       recipientEmail: recipientEmail,
       recipientName: recipientName,
-      subject: '$title | Cosmyra Edu 📢',
+      subject: '$title | neet-jee.in 📢',
       htmlContent: html,
     );
   }

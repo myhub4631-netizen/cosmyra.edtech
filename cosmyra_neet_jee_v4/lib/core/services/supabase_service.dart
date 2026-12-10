@@ -1211,7 +1211,7 @@ class SupabaseService {
   static UserProfileModel getMockProfile({String role = 'student'}) {
     return UserProfileModel(
       id: 'usr-demo-123',
-      email: role == 'admin' ? 'admin@cosmyra.edu' : 'student@cosmyra.edu',
+      email: role == 'admin' ? 'admin@neet-jee.in' : 'student@neet-jee.in',
       fullName: role == 'admin' ? 'Dr. Sharma (Admin)' : 'Rahul Sharma',
       targetExam: 'NEET',
       targetYear: 2026,
@@ -5929,7 +5929,7 @@ class SupabaseService {
     final String validOrderId = toValidUuid('ord_$orderId');
     final String? profileUserId = await _getValidOrNullProfileId(user.id, user.email, user.fullName);
 
-    final pTitle = items.isNotEmpty ? (items.first['title'] ?? 'Test Series') : 'Cosmyra NEET/JEE Course';
+    final pTitle = items.isNotEmpty ? (items.first['title'] ?? 'Test Series') : 'neet-jee.in Course';
     final pId = items.isNotEmpty ? (items.first['id']?.toString() ?? 'ts_neet_all_india_2026') : 'ts_neet_all_india_2026';
 
     final orderData = {
@@ -6092,7 +6092,7 @@ class SupabaseService {
     final String validOrderId = toValidUuid('ord_$finalOrderId');
     final String? profileUserId = await _getValidOrNullProfileId(user.id, user.email, user.fullName);
 
-    final pTitle = items.isNotEmpty ? (items.first['title'] ?? 'Test Series') : 'Cosmyra NEET/JEE Course';
+    final pTitle = items.isNotEmpty ? (items.first['title'] ?? 'Test Series') : 'neet-jee.in Course';
     final pId = items.isNotEmpty ? (items.first['id']?.toString() ?? 'ts_neet_all_india_2026') : 'ts_neet_all_india_2026';
 
     final cleanUtr = utrNumber.trim();
@@ -7426,7 +7426,7 @@ class SupabaseService {
     } catch (_) {}
   }
 
-  /// Default subscription plan tiers for Cosmyra NEET/JEE
+  /// Default subscription plan tiers for neet-jee.in
   static List<Map<String, dynamic>> get defaultSubscriptionPlans => [
     {
       'id': 'plan_trial',
@@ -7438,7 +7438,7 @@ class SupabaseService {
       'price': 99.0,
       'original_price': 199.0,
       'billing_period': '/ month',
-      'description': 'Try Cosmyra for 30 days with limited access.',
+      'description': 'Try neet-jee.in for 30 days with limited access.',
       'status': 'Active',
       'is_active': true,
       'is_popular': false,
@@ -8425,7 +8425,7 @@ class SupabaseService {
             'action': st == 'completed'
                 ? 'Submitted Test Attempt (Score: ${score != null ? "$score%" : "Graded"})'
                 : 'Started Test Attempt',
-            'device': 'Cosmyra Portal',
+            'device': 'neet-jee.in Portal',
             'created_at': t['completed_at'] ?? t['started_at'] ?? t['created_at'],
             'status': st,
             'properties': t,
@@ -11161,7 +11161,7 @@ class SupabaseService {
 
     bool isAdmin = (activeUser?.isAdmin == true || activeUser?.isSuperAdmin == true);
     final userId = currentUser?.id ?? activeUser?.id ?? 'usr-admin';
-    final userEmail = currentUser?.email ?? activeUser?.email ?? 'admin@cosmyra.edtech';
+    final userEmail = currentUser?.email ?? activeUser?.email ?? 'admin@neet-jee.in';
 
     if (!isAdmin && currentUser != null) {
       try {
@@ -11576,7 +11576,7 @@ class SupabaseService {
 
   static const List<Map<String, dynamic>> _defaultSeedCoupons = [
     {
-      'code': 'COSMYRA20',
+      'code': 'NEETJEE20',
       'discount_type': 'percentage',
       'discount_value': 20.0,
       'min_purchase': 199.0,
@@ -13250,7 +13250,7 @@ class SupabaseService {
       if (subRes is List) {
         for (var sub in subRes.whereType<Map>()) {
           final email = (sub['user_email'] ?? '').toString();
-          final title = (sub['plan_title'] ?? 'Cosmyra Pro Subscription').toString();
+          final title = (sub['plan_title'] ?? 'neet-jee.in Pro Subscription').toString();
           final createdAt = (sub['created_at'] ?? DateTime.now().toIso8601String()).toString();
           final rawSubId = (sub['id'] ?? '').toString();
 
@@ -13962,12 +13962,12 @@ class SupabaseService {
     return [
       {
         'id': 'med_001',
-        'title': 'Cosmyra NEET JEE Master Logo',
-        'file_name': 'cosmyra_logo.png',
+        'title': 'neet-jee.in Master Logo',
+        'file_name': 'neet_jee_logo.png',
         'file_type': 'image',
         'mime_type': 'image/png',
         'file_size_kb': 78,
-        'public_url': 'https://neet-jee.in/assets/images/cosmyra_logo.png',
+        'public_url': 'https://neet-jee.in/assets/images/neet_jee_logo.png',
         'category': 'Branding & Logos',
         'uploader_role': 'admin',
         'uploader_name': 'Super Admin',

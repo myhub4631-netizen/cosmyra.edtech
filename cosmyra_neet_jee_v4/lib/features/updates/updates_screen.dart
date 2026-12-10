@@ -86,7 +86,7 @@ class _UpdatesScreenState extends State<UpdatesScreen> {
             ),
             const SizedBox(width: 10),
             Text(
-              'Cosmyra Updates',
+              'neet-jee.in Updates',
               style: GoogleFonts.inter(color: const Color(0xFF0F172A), fontSize: 17, fontWeight: FontWeight.bold),
             ),
           ],
@@ -163,7 +163,7 @@ class _UpdatesScreenState extends State<UpdatesScreen> {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'What\'s New in Cosmyra NEET & JEE',
+                          'What\'s New in neet-jee.in',
                           style: GoogleFonts.inter(
                             fontSize: isDesktop ? 32 : 24,
                             fontWeight: FontWeight.w900,

@@ -67,10 +67,10 @@ class _BlogPostScreenState extends State<BlogPostScreen> {
         title: InkWell(
           onTap: () => context.go('/'),
           child: Image.asset(
-            'assets/images/cosmyra_logo.png',
+            'assets/images/neet_jee_logo.png',
             height: 32,
             fit: BoxFit.contain,
-            errorBuilder: (_, __, ___) => const Text('Cosmyra NEET JEE', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+            errorBuilder: (_, __, ___) => const Text('neet-jee.in', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
           ),
         ),
         actions: [
@@ -321,7 +321,7 @@ class _BlogPostScreenState extends State<BlogPostScreen> {
       ),
       child: Column(
         children: [
-          Image.asset('assets/images/cosmyra_logo.png', height: 28, fit: BoxFit.contain, errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+          Image.asset('assets/images/neet_jee_logo.png', height: 28, fit: BoxFit.contain, errorBuilder: (_, __, ___) => const SizedBox.shrink()),
           const SizedBox(height: 12),
           Wrap(
             spacing: 16,
@@ -337,7 +337,7 @@ class _BlogPostScreenState extends State<BlogPostScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          const Text('© 2026 Cosmyra Technologies Pvt. Ltd. All rights reserved.', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+          const Text('© 2026 neet-jee.in All rights reserved.', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
         ],
       ),
     );

@@ -66,7 +66,7 @@ class _AppHeaderState extends State<AppHeader> {
       final meta = user.userMetadata ?? {};
       return UserProfileModel(
         id: user.id,
-        email: user.email ?? 'user@cosmyra.edu',
+        email: user.email ?? 'user@neet-jee.in',
         fullName: (meta['full_name'] ?? meta['name'] ?? user.email?.split('@').first ?? 'User').toString(),
         avatarUrl: (meta['avatar_url'] ?? meta['picture'] ?? meta['photo_url'])?.toString(),
         phoneNumber: (user.phone ?? meta['phone'] ?? meta['phone_number'])?.toString(),
@@ -258,12 +258,12 @@ class _AppHeaderState extends State<AppHeader> {
               InkWell(
                 onTap: () => context.go('/dashboard'),
                 child: Image.asset(
-                  'assets/images/cosmyra_logo.png',
+                  'assets/images/neet_jee_logo.png',
                   height: 36,
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) {
                     return Image.network(
-                      'https://neet-jee.in/assets/images/cosmyra_logo.png',
+                      'https://neet-jee.in/assets/images/neet_jee_logo.png',
                       height: 36,
                       fit: BoxFit.contain,
                     );

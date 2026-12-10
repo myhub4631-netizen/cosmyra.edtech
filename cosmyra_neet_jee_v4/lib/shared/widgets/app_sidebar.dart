@@ -220,7 +220,7 @@ class _AppSidebarState extends State<AppSidebar> {
               child: InkWell(
                 onTap: () => context.go('/dashboard'),
                 child: Image.asset(
-                  'assets/images/cosmyra_logo.png',
+                  'assets/images/neet_jee_logo.png',
                   height: 40,
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) {
@@ -238,7 +238,7 @@ class _AppSidebarState extends State<AppSidebar> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Cosmyra NEET | JEE', style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.bold, color: const Color(0xFF0F172A))),
+                            Text('neet-jee.in', style: GoogleFonts.outfit(fontSize: 16, fontWeight: FontWeight.bold, color: const Color(0xFF0F172A))),
                             Text('Practice • Analyze • Succeed', style: GoogleFonts.inter(fontSize: 9, color: const Color(0xFF64748B))),
                           ],
                         ),

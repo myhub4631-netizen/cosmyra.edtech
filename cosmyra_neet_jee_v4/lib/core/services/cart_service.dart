@@ -150,7 +150,7 @@ class CartService extends ChangeNotifier {
   }
 
   /// Manually or automatically trigger cart recovery email & WhatsApp notification
-  Future<AutomationResult?> triggerCartRecovery({String couponCode = 'COSMYRA20'}) async {
+  Future<AutomationResult?> triggerCartRecovery({String couponCode = 'NEETJEE20'}) async {
     if (_items.isEmpty) return null;
     final user = SupabaseService.activeUserSession;
     final email = user?.email ?? SupabaseService.client.auth.currentUser?.email ?? '';

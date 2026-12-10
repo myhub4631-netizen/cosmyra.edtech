@@ -1665,12 +1665,12 @@ class _UserDashboardScreenState extends State<UserDashboardScreen> {
           Row(
             children: [
               Image.asset(
-                'assets/images/cosmyra_logo.png',
+                'assets/images/neet_jee_logo.png',
                 height: 34,
                 fit: BoxFit.contain,
                 errorBuilder: (context, error, stackTrace) {
                   return Image.network(
-                    'https://neet-jee.in/assets/images/cosmyra_logo.png',
+                    'https://neet-jee.in/assets/images/neet_jee_logo.png',
                     height: 34,
                     fit: BoxFit.contain,
                   );
@@ -1930,11 +1930,11 @@ class _UserDashboardScreenState extends State<UserDashboardScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Image.asset(
-                  'assets/images/cosmyra_logo.png',
+                  'assets/images/neet_jee_logo.png',
                   height: 38,
                   fit: BoxFit.contain,
                   errorBuilder: (_, __, ___) => Image.network(
-                    'https://neet-jee.in/assets/images/cosmyra_logo.png',
+                    'https://neet-jee.in/assets/images/neet_jee_logo.png',
                     height: 38,
                     fit: BoxFit.contain,
                   ),

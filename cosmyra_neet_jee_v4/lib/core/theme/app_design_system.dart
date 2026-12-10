@@ -2,7 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Cosmyra Edu Phase 1 Design System Tokens & Theme Architecture
+/// neet-jee.in Phase 1 Design System Tokens & Theme Architecture
 class AppColors {
   // Brand Primaries
   static const Color primary = Color(0xFF4F46E5); // Electric Indigo

@@ -342,7 +342,7 @@ class _AdminHierarchyScreenState extends State<AdminHierarchyScreen> {
                 const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Cosmyra Admin', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15)),
+                    Text('neet-jee.in Admin', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15)),
                     Text('Control Center', style: TextStyle(color: Color(0xFF64748B), fontSize: 11)),
                   ],
                 ),
@@ -532,7 +532,7 @@ class _AdminHierarchyScreenState extends State<AdminHierarchyScreen> {
                 child: const Icon(Icons.hub_rounded, color: Color(0xFF6366F1), size: 18),
               ),
               const SizedBox(width: 8),
-              const Text('Cosmyra Admin', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+              const Text('neet-jee.in Admin', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
             ],
           ),
           const SizedBox(width: 32),

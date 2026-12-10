@@ -361,7 +361,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
               child: Row(
                 children: [
                   Image.asset(
-                    'assets/images/cosmyra_logo.png',
+                    'assets/images/neet_jee_logo.png',
                     height: 28,
                     fit: BoxFit.contain,
                   ),
@@ -867,7 +867,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> with Single
           children: [
             Text('Admin Control Dashboard', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
             SizedBox(height: 2),
-            Text("Welcome back! Here's what's happening with your Cosmyra platform.", style: TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+            Text("Welcome back! Here's what's happening with your neet-jee.in platform.", style: TextStyle(fontSize: 13, color: Color(0xFF64748B))),
           ],
         ),
         Row(

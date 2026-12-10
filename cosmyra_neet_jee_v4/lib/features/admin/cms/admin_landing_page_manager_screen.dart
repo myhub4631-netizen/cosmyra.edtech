@@ -378,7 +378,7 @@ class _AdminLandingPageManagerScreenState extends State<AdminLandingPageManagerS
       children: [
         _buildSectionHeader('Header Navigation & Announcement Bar', 'Configure brand logo, nav buttons, and notification banner'),
         const SizedBox(height: 16),
-        _buildTextField(_brandNameController, 'Brand Name / Platform Title', 'e.g. Cosmyra NEET | JEE'),
+        _buildTextField(_brandNameController, 'Brand Name / Platform Title', 'e.g. neet-jee.in'),
         const SizedBox(height: 14),
         _buildTextField(_logoUrlController, 'Logo Asset / Image URL', 'Leave empty for default logo vector'),
         const SizedBox(height: 14),
@@ -754,7 +754,7 @@ class _AdminLandingPageManagerScreenState extends State<AdminLandingPageManagerS
           activeColor: const Color(0xFF4F46E5),
         ),
         const SizedBox(height: 14),
-        _buildTextField(_ctaTitleController, 'Banner Heading', 'New to Cosmyra NEET | JEE?'),
+        _buildTextField(_ctaTitleController, 'Banner Heading', 'New to neet-jee.in?'),
         const SizedBox(height: 14),
         _buildTextField(_ctaDescController, 'Supporting Text', 'Create your free account today and get access...'),
         const SizedBox(height: 14),
@@ -776,9 +776,9 @@ class _AdminLandingPageManagerScreenState extends State<AdminLandingPageManagerS
       children: [
         _buildSectionHeader('Footer & Section Ordering', 'Manage copyright, legal links, and reorder landing page sections'),
         const SizedBox(height: 16),
-        _buildTextField(_footerBrandDescController, 'Brand Description Text', 'Cosmyra Technologies — India\'s premier platform...'),
+        _buildTextField(_footerBrandDescController, 'Brand Description Text', 'neet-jee.in — India\'s premier platform...'),
         const SizedBox(height: 14),
-        _buildTextField(_footerCopyrightController, 'Copyright Line', '© 2026 Cosmyra Technologies Pvt. Ltd.'),
+        _buildTextField(_footerCopyrightController, 'Copyright Line', '© 2026 neet-jee.in'),
         const Divider(height: 32),
         Text('Section Display Order', style: GoogleFonts.inter(fontWeight: FontWeight.bold, fontSize: 14, color: const Color(0xFF0F172A))),
         Text('Reorder landing page blocks live', style: GoogleFonts.inter(color: const Color(0xFF64748B), fontSize: 12)),
@@ -882,7 +882,7 @@ class _AdminLandingPageManagerScreenState extends State<AdminLandingPageManagerS
                                 child: const Icon(Icons.school_rounded, color: Colors.white, size: 16),
                               ),
                               const SizedBox(width: 8),
-                              Text(_brandNameController.text.isEmpty ? 'Cosmyra NEET | JEE' : _brandNameController.text, style: GoogleFonts.outfit(fontWeight: FontWeight.bold, fontSize: 14)),
+                              Text(_brandNameController.text.isEmpty ? 'neet-jee.in' : _brandNameController.text, style: GoogleFonts.outfit(fontWeight: FontWeight.bold, fontSize: 14)),
                             ],
                           ),
                           Row(

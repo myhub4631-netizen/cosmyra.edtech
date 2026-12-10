@@ -293,7 +293,7 @@ class EcommerceAutomationService extends ChangeNotifier {
     required String userName,
     required String phone,
     required List<CartItem> cartItems,
-    String couponCode = 'COSMYRA20',
+    String couponCode = 'NEETJEE20',
   }) async {
     if (cartItems.isEmpty) {
       return AutomationResult(

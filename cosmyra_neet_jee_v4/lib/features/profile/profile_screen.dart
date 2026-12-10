@@ -1592,11 +1592,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Image.asset(
-                        'assets/images/cosmyra_logo.png',
+                        'assets/images/neet_jee_logo.png',
                         height: 32,
                         fit: BoxFit.contain,
                         errorBuilder: (_, __, ___) => Image.network(
-                          'https://neet-jee.in/assets/images/cosmyra_logo.png',
+                          'https://neet-jee.in/assets/images/neet_jee_logo.png',
                           height: 32,
                           fit: BoxFit.contain,
                         ),

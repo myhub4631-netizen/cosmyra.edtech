@@ -71,7 +71,7 @@ class _SubscriptionPricingScreenState extends State<SubscriptionPricingScreen> {
 
     final cartItem = CartItem(
       id: id,
-      title: 'Cosmyra $title ($duration)',
+      title: 'neet-jee.in $title ($duration)',
       description: plan['description']?.toString() ?? '',
       productType: 'subscription',
       price: price,
@@ -205,7 +205,7 @@ class _SubscriptionPricingScreenState extends State<SubscriptionPricingScreen> {
           ),
           const SizedBox(width: 10),
           Text(
-            'Cosmyra Subscription Plans',
+            'neet-jee.in Subscription Plans',
             style: GoogleFonts.outfit(
               fontSize: 17,
               fontWeight: FontWeight.bold,
@@ -1022,7 +1022,7 @@ class _SubscriptionPricingScreenState extends State<SubscriptionPricingScreen> {
         ),
         const SizedBox(height: 6),
         Text(
-          'See how students used Cosmyra subscription to boost their scores by 80+ marks',
+          'See how students used neet-jee.in subscription to boost their scores by 80+ marks',
           style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF64748B)),
         ),
         const SizedBox(height: 20),
@@ -1096,7 +1096,7 @@ class _SubscriptionPricingScreenState extends State<SubscriptionPricingScreen> {
         'a': 'Yes, questions and explanations can be toggled between English and Hindi directly inside the test window.',
       },
       {
-        'q': 'Can I access Cosmyra on mobile and desktop web with the same login?',
+        'q': 'Can I access neet-jee.in on mobile and desktop web with the same login?',
         'a': 'Absolutely. Your subscription is tied to your account. You can log in seamlessly on our Android app, mobile browser, and desktop web platform (neet-jee.in).',
       },
       {

@@ -227,7 +227,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text('Account created successfully! Welcome to Cosmyra NEET | JEE.'),
+            content: const Text('Account created successfully! Welcome to neet-jee.in.'),
             backgroundColor: const Color(0xFF10B981),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -255,7 +255,7 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: const Text('Account created! Welcome to Cosmyra.'),
+              content: const Text('Account created! Welcome to neet-jee.in.'),
               backgroundColor: const Color(0xFF10B981),
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -747,11 +747,11 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
             Column(
               children: [
                 Image.asset(
-                  'assets/images/cosmyra_logo.png',
+                  'assets/images/neet_jee_logo.png',
                   height: 44,
                   fit: BoxFit.contain,
                   errorBuilder: (ctx, err, stack) => Text(
-                    'COSMYRA',
+                    'neet-jee.in',
                     style: GoogleFonts.outfit(
                       fontSize: 30,
                       fontWeight: FontWeight.w900,

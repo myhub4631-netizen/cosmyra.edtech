@@ -41,7 +41,7 @@ class _TermsOfServiceScreenState extends State<TermsOfServiceScreen> {
         backgroundColor: Colors.white,
         elevation: 0.5,
         title: Image.asset(
-          'assets/images/cosmyra_logo.png',
+          'assets/images/neet_jee_logo.png',
           height: 32,
           fit: BoxFit.contain,
         ),
@@ -138,38 +138,38 @@ class _TermsOfServiceScreenState extends State<TermsOfServiceScreen> {
   }
 }
 
-const String defaultTermsOfServiceText = '''Terms of Service — Cosmyra NEET JEE
+const String defaultTermsOfServiceText = '''Terms of Service — neet-jee.in
 
 Effective Date: September 3, 2026
 Last Updated: September 3, 2026
 
-Welcome to Cosmyra NEET JEE / ExamPrep, an educational platform operated by Cosmyra Technologies Pvt. Ltd. These Terms of Service ("Terms", "Terms of Service") govern your access to and use of our website, mobile applications, educational content, tests, practice tools, subscriptions and related services.
+Welcome to neet-jee.in / ExamPrep, an educational platform operated by neet-jee.in These Terms of Service ("Terms", "Terms of Service") govern your access to and use of our website, mobile applications, educational content, tests, practice tools, subscriptions and related services.
 
-By accessing or using Cosmyra NEET JEE, you agree to these Terms. If you do not agree with these Terms, please do not use our services.
+By accessing or using neet-jee.in, you agree to these Terms. If you do not agree with these Terms, please do not use our services.
 
-1. About Cosmyra NEET JEE
-Cosmyra NEET JEE is an online examination-preparation platform designed to help students prepare for competitive examinations, including NEET and JEE. Our services include practice questions, custom practice, custom tests, PYQs, NTA questions, test series, performance analytics, leaderboards, and study tools.
+1. About neet-jee.in
+neet-jee.in is an online examination-preparation platform designed to help students prepare for competitive examinations, including NEET and JEE. Our services include practice questions, custom practice, custom tests, PYQs, NTA questions, test series, performance analytics, leaderboards, and study tools.
 
 2. Eligibility
-You may use Cosmyra NEET JEE only if you are legally capable of entering into an agreement under applicable law. Minors should use the platform with parental or guardian involvement where required.
+You may use neet-jee.in only if you are legally capable of entering into an agreement under applicable law. Minors should use the platform with parental or guardian involvement where required.
 
 3. Account Registration
 Certain features require an account. You may register using supported methods including Email and Google Sign-In. You are responsible for maintaining credential security and all activity on your account.
 
 4. Google Sign-In
-If you choose to sign in using Google, authentication is provided through Google's services and governed by Google's terms and our Privacy Policy. Cosmyra does not receive or store your Google account password.
+If you choose to sign in using Google, authentication is provided through Google's services and governed by Google's terms and our Privacy Policy. neet-jee.in does not receive or store your Google account password.
 
 5. Educational Content
-Cosmyra provides practice sets, tests, explanations, and insights for study purposes. We make reasonable efforts to maintain accuracy, but users should independently verify critical academic information.
+neet-jee.in provides practice sets, tests, explanations, and insights for study purposes. We make reasonable efforts to maintain accuracy, but users should independently verify critical academic information.
 
 6. Examination Disclaimer
-Cosmyra NEET JEE is an independent educational platform. Unless explicitly stated otherwise, Cosmyra is not affiliated with or endorsed by NTA, NEET, JEE, IITs, or government examination authorities. We do not guarantee admission, qualification marks, rank, or selection.
+neet-jee.in is an independent educational platform. Unless explicitly stated otherwise, neet-jee.in is not affiliated with or endorsed by NTA, NEET, JEE, IITs, or government examination authorities. We do not guarantee admission, qualification marks, rank, or selection.
 
 7. Practice, Tests and Scores
 Calculated scores, marks, percentiles, accuracy, streaks, and ranks are educational metrics based on internal algorithms and do not represent official government examination results.
 
 8. Leaderboards
-Optional leaderboards encourage healthy competition. Cosmyra reserves the right to adjust or remove entries in case of technical errors, cheating, manipulation, or abuse.
+Optional leaderboards encourage healthy competition. neet-jee.in reserves the right to adjust or remove entries in case of technical errors, cheating, manipulation, or abuse.
 
 9. Points System
 Where point systems operate, scoring rules displayed within the platform apply and may be updated when necessary.
@@ -178,7 +178,7 @@ Where point systems operate, scoring rules displayed within the platform apply a
 Users agree to use the platform for lawful educational purposes. Content redistribution, commercial resale, unauthorized scraping, bot manipulation, account sharing, and reverse engineering are strictly prohibited.
 
 11. Intellectual Property
-All content, designs, logos, question databases, solutions, software, and features are owned by or licensed to Cosmyra Technologies Pvt. Ltd.
+All content, designs, logos, question databases, solutions, software, and features are owned by or licensed to neet-jee.in
 
 12. Previous-Year Questions and Third-Party Content
 Third-party examination questions and materials remain subject to the rights of their respective owners.
@@ -217,17 +217,17 @@ Updated terms will be posted with a revised Effective Date.
 Services are provided on an "as is" and "as available" basis without guarantees of specific exam results.
 
 24. Limitation of Liability
-To the maximum extent permitted by law, Cosmyra Technologies Pvt. Ltd. is not liable for indirect or consequential damages.
+To the maximum extent permitted by law, neet-jee.in is not liable for indirect or consequential damages.
 
 25. Indemnification
-Users agree to indemnify Cosmyra against claims arising from violation of terms or platform misuse.
+Users agree to indemnify neet-jee.in against claims arising from violation of terms or platform misuse.
 
 26. Governing Law
 These Terms are governed by the laws of India, subject to the jurisdiction of competent courts in India.
 
 27. Contact Us
-Cosmyra Technologies Pvt. Ltd.
-Product: Cosmyra NEET JEE / ExamPrep
+neet-jee.in
+Product: neet-jee.in / ExamPrep
 Website: neet-jee.in
-Email: cosmyra.in@gmail.com
+Email: support@neet-jee.in
 Subject: Terms of Service / Support''';

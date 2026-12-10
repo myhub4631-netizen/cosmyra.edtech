@@ -1214,7 +1214,7 @@ class _AdminQuestionsBankDashboardState extends State<AdminQuestionsBankDashboar
                 if (!_isSidebarCollapsed) ...[
                   const SizedBox(width: 12),
                   const Text(
-                    'Cosmyra Edu Admin',
+                    'neet-jee.in Admin',
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,

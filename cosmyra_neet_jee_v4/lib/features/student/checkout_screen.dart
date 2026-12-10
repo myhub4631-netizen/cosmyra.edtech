@@ -195,7 +195,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with SingleTickerProvid
   double get _discountAmount {
     if (_activeItem != null) {
       final code = CartService.instance.appliedCouponCode?.toUpperCase() ?? '';
-      if (code == 'COSMYRA20') return _subtotal * 0.20;
+      if (code == 'NEETJEE20') return _subtotal * 0.20;
       if (code == 'NEET2027') return _subtotal * 0.30;
       if (code == 'EARLYBIRD') return _subtotal * 0.15;
       if (code == 'WELCOME100') return _subtotal >= 299 ? 100.0 : 0.0;
@@ -282,7 +282,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with SingleTickerProvid
           ? liveSettings['upi_payee_name'].toString().trim()
           : 'Mahboob Hasan';
       final amountStr = _finalTotal.toStringAsFixed(2);
-      final upiUrl = 'upi://pay?pa=$upiId&pn=${Uri.encodeComponent(payeeName)}&am=$amountStr&tn=${Uri.encodeComponent('Cosmyra Order Enrollment')}&cu=INR';
+      final upiUrl = 'upi://pay?pa=$upiId&pn=${Uri.encodeComponent(payeeName)}&am=$amountStr&tn=${Uri.encodeComponent('neet-jee.in Order Enrollment')}&cu=INR';
 
       // Automatically launch UPI app chooser (GPay, PhonePe, Paytm, BHIM) on all devices
       _launchUpiApp(upiUrl);
@@ -672,7 +672,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with SingleTickerProvid
                   textCapitalization: TextCapitalization.characters,
                   style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.bold, color: const Color(0xFF0F172A)),
                   decoration: InputDecoration(
-                    hintText: 'e.g. COSMYRA20, NEET2027',
+                    hintText: 'e.g. NEETJEE20, NEET2027',
                     hintStyle: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF94A3B8)),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                     filled: true,
@@ -707,7 +707,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with SingleTickerProvid
             spacing: 8,
             runSpacing: 6,
             children: [
-              _buildQuickPromoChip('COSMYRA20', '20% OFF'),
+              _buildQuickPromoChip('NEETJEE20', '20% OFF'),
               _buildQuickPromoChip('NEET2027', '30% OFF'),
               _buildQuickPromoChip('EARLYBIRD', '15% OFF'),
             ],

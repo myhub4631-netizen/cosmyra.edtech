@@ -13,7 +13,7 @@ import 'admin_hierarchy_screen.dart';
 import 'admin_user_management_screen.dart';
 import 'admin_analytics_dashboard_screen.dart';
 
-/// Complete, Production-grade Live User Activity Monitor Screen for COSMYRA NEET JEE.
+/// Complete, Production-grade Live User Activity Monitor Screen for neet-jee.in.
 /// Provides real-time telemetry streaming, active session tracking across Web, Android, iOS,
 /// chronological user activity timelines, and presence calculation.
 class AdminLiveUserActivityScreen extends StatefulWidget {
@@ -635,7 +635,7 @@ class _AdminLiveUserActivityScreenState extends State<AdminLiveUserActivityScree
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Cosmyra Admin', style: GoogleFonts.plusJakartaSans(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15), maxLines: 1, overflow: TextOverflow.ellipsis),
+                      Text('neet-jee.in Admin', style: GoogleFonts.plusJakartaSans(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15), maxLines: 1, overflow: TextOverflow.ellipsis),
                       Text('Live Telemetry Center', style: GoogleFonts.inter(color: const Color(0xFF94A3B8), fontSize: 11), maxLines: 1, overflow: TextOverflow.ellipsis),
                     ],
                   ),

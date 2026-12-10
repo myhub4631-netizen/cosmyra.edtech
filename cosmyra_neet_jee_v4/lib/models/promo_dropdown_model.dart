@@ -23,7 +23,7 @@ class PromoDropdownModel {
   const PromoDropdownModel({
     this.isActive = true,
     this.bannerType = 'download_app',
-    this.title = '📱 Cosmyra NEET & JEE Official App Available!',
+    this.title = '📱 neet-jee.in Official App Available!',
     this.text = 'Download our official Android APK to practice 50,000+ questions & full-length mock tests on mobile.',
     this.actionLabel = 'Download App (.apk)',
     this.actionUrl = 'https://neet-jee.in/app-release.apk',
@@ -42,7 +42,7 @@ class PromoDropdownModel {
     return PromoDropdownModel(
       isActive: true,
       bannerType: 'download_app',
-      title: '📱 Download Cosmyra NEET & JEE Android App',
+      title: '📱 Download neet-jee.in Android App',
       text: 'Practice 50,000+ NTA questions, mock test series & PYQs anywhere on your phone!',
       actionLabel: 'Download App (.apk)',
       actionUrl: 'https://neet-jee.in/app-release.apk',
@@ -63,7 +63,7 @@ class PromoDropdownModel {
       return PromoDropdownModel(
         isActive: json['isActive'] ?? json['is_active'] ?? true,
         bannerType: json['bannerType'] ?? json['banner_type'] ?? 'download_app',
-        title: json['title'] ?? '📱 Download Cosmyra NEET & JEE Android App',
+        title: json['title'] ?? '📱 Download neet-jee.in Android App',
         text: json['text'] ?? json['description'] ?? '',
         actionLabel: json['actionLabel'] ?? json['action_label'] ?? json['buttonText'] ?? 'Download App',
         actionUrl: json['actionUrl'] ?? json['action_url'] ?? json['link'] ?? 'https://neet-jee.in/app-release.apk',

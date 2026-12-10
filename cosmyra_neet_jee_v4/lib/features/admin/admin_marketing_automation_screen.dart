@@ -32,7 +32,7 @@ class _AdminMarketingAutomationScreenState extends State<AdminMarketingAutomatio
   final TextEditingController _campBannerCtrl = TextEditingController(text: '⚡ Exclusive 40% OFF for Early Birds!');
   final TextEditingController _campBodyCtrl = TextEditingController(text: 'Master NEET & JEE with NTA-pattern full length mock tests, instant AI analytics, and chapterwise PYQs. Boost your rank now!');
   final TextEditingController _campCtaTextCtrl = TextEditingController(text: 'Claim Discount & Start Test');
-  final TextEditingController _campCtaLinkCtrl = TextEditingController(text: 'https://cosmyra.edu/test-series');
+  final TextEditingController _campCtaLinkCtrl = TextEditingController(text: 'https://neet-jee.in/test-series');
   final TextEditingController _campTestEmailCtrl = TextEditingController(text: 'info@neet-jee.in');
   final TextEditingController _campTestPhoneCtrl = TextEditingController(text: '9876543210');
 
@@ -194,7 +194,7 @@ class _AdminMarketingAutomationScreenState extends State<AdminMarketingAutomatio
               originalPrice: 999.0,
             )
           ],
-          couponCode: 'COSMYRA20',
+          couponCode: 'NEETJEE20',
         );
         break;
       default:
@@ -471,7 +471,7 @@ class _AdminMarketingAutomationScreenState extends State<AdminMarketingAutomatio
                               TextField(
                                 controller: _brevoSenderNameCtrl,
                                 decoration: InputDecoration(
-                                  hintText: 'Cosmyra Edu | NEET & JEE',
+                                  hintText: 'neet-jee.in | NEET & JEE',
                                   prefixIcon: const Icon(Icons.badge_outlined, size: 18),
                                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                                   filled: true,
@@ -518,7 +518,7 @@ class _AdminMarketingAutomationScreenState extends State<AdminMarketingAutomatio
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('Active Brevo Commercial Templates', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.bold, color: const Color(0xFF0F172A))),
-                    Text('All commercial email templates are automatically styled with Cosmyra Edu branding.', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF64748B))),
+                    Text('All commercial email templates are automatically styled with neet-jee.in branding.', style: GoogleFonts.inter(fontSize: 12, color: const Color(0xFF64748B))),
                     const SizedBox(height: 16),
                     _buildTemplateItem('1. Account Creation (Welcome Email)', 'Triggers on user sign up. Contains user exam summary and onboarding links.'),
                     _buildTemplateItem('2. Order Confirmation (Purchase Receipt)', 'Triggers on successful checkout. Itemized invoice and instant course access.'),

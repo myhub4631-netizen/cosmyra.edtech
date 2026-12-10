@@ -23,7 +23,7 @@ void main() async {
   await SupabaseService.initialize();
 
   // Instantly render application shell and first useful frame
-  runApp(const CosmyraApp());
+  runApp(const NeetJeeApp());
 
   // Concurrently run secondary and non-essential background initializations
   _initializeBackgroundServices();
@@ -46,13 +46,13 @@ void _initializeBackgroundServices() {
   });
 }
 
-class CosmyraApp extends StatelessWidget {
-  const CosmyraApp({Key? key}) : super(key: key);
+class NeetJeeApp extends StatelessWidget {
+  const NeetJeeApp({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Cosmyra Neet Jee',
+      title: 'neet-jee.in',
       scaffoldMessengerKey: rootScaffoldMessengerKey,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,

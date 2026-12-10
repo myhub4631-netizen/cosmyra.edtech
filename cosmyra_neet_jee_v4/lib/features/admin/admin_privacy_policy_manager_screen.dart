@@ -129,7 +129,7 @@ class _AdminPrivacyPolicyManagerScreenState extends State<AdminPrivacyPolicyMana
                             SizedBox(width: 12),
                             Expanded(
                               child: Text(
-                                'Manage the official Cosmyra NEET JEE Privacy Policy content here. Changes saved here take effect immediately on https://neet-jee.in/privacy-policy and inside the mobile application.',
+                                'Manage the official neet-jee.in Privacy Policy content here. Changes saved here take effect immediately on https://neet-jee.in/privacy-policy and inside the mobile application.',
                                 style: TextStyle(color: Color(0xFF1B5E20), fontSize: 13.5, height: 1.4),
                               ),
                             ),

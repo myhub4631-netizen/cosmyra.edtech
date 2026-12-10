@@ -150,7 +150,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         loadedStudents.add(LeaderboardStudent(
           rank: rank,
           name: name,
-          coaching: 'Cosmyra Aspirant',
+          coaching: 'neet-jee.in Aspirant',
           avatarUrl: avatar,
           score: score,
           maxScore: maxS,
@@ -182,7 +182,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         currentUserStudent = LeaderboardStudent(
           rank: rank,
           name: widget.userProfile?.fullName ?? rawCurrentUser['name'] ?? 'You',
-          coaching: 'Cosmyra Student',
+          coaching: 'neet-jee.in Student',
           avatarUrl: widget.userProfile?.avatarUrl ?? rawCurrentUser['avatar'] ?? 'https://i.pravatar.cc/150?img=60',
           score: score,
           maxScore: maxS,
@@ -253,7 +253,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
           _currentUserData = LeaderboardStudent(
             rank: 142,
             name: widget.userProfile?.fullName ?? 'You',
-            coaching: 'Cosmyra Student',
+            coaching: 'neet-jee.in Student',
             avatarUrl: widget.userProfile?.avatarUrl ?? 'https://i.pravatar.cc/150?img=60',
             score: 305,
             maxScore: 360,
@@ -300,7 +300,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
           _currentUserData = LeaderboardStudent(
             rank: 142,
             name: widget.userProfile?.fullName ?? 'You',
-            coaching: 'Cosmyra Student',
+            coaching: 'neet-jee.in Student',
             avatarUrl: widget.userProfile?.avatarUrl ?? 'https://i.pravatar.cc/150?img=60',
             score: 150,
             maxScore: 180,
@@ -347,7 +347,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
           _currentUserData = LeaderboardStudent(
             rank: 142,
             name: widget.userProfile?.fullName ?? 'You',
-            coaching: 'Cosmyra Student',
+            coaching: 'neet-jee.in Student',
             avatarUrl: widget.userProfile?.avatarUrl ?? 'https://i.pravatar.cc/150?img=60',
             score: 612,
             maxScore: 720,
@@ -394,7 +394,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         _currentUserData = LeaderboardStudent(
           rank: 142,
           name: widget.userProfile?.fullName ?? 'You',
-          coaching: 'Cosmyra Student',
+          coaching: 'neet-jee.in Student',
           avatarUrl: widget.userProfile?.avatarUrl ?? 'https://i.pravatar.cc/150?img=60',
           score: (maxScore * 0.60).round(),
           maxScore: maxScore,
@@ -441,7 +441,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         _currentUserData = LeaderboardStudent(
           rank: 142,
           name: widget.userProfile?.fullName ?? 'You',
-          coaching: 'Cosmyra Student',
+          coaching: 'neet-jee.in Student',
           avatarUrl: widget.userProfile?.avatarUrl ?? 'https://i.pravatar.cc/150?img=60',
           score: (maxScore * 0.69).round(),
           maxScore: maxScore,
@@ -1989,19 +1989,19 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     // Use real students from Supabase service, or fallback to real-looking active cohort aspirants
     final List<Map<String, dynamic>> students = (_students.isNotEmpty ? _students.take(30).toList() : [
       LeaderboardStudent(
-        rank: 1, name: 'Aarav Sharma', coaching: 'Cosmyra', avatarUrl: 'https://i.pravatar.cc/150?img=11',
+        rank: 1, name: 'Aarav Sharma', coaching: 'neet-jee.in', avatarUrl: 'https://i.pravatar.cc/150?img=11',
         score: cohort.contains('JEE') ? 295 : 720, maxScore: cohort.contains('JEE') ? 300 : 720,
         percentile: 100.0, accuracy: 99.2, questionsAttempted: 180, correctQuestions: 178, wrongQuestions: 2, points: 7200,
         rankChange: 0, isCrownWinner: true, crownType: 'gold',
       ),
       LeaderboardStudent(
-        rank: 2, name: 'Ananya Verma', coaching: 'Cosmyra', avatarUrl: 'https://i.pravatar.cc/150?img=47',
+        rank: 2, name: 'Ananya Verma', coaching: 'neet-jee.in', avatarUrl: 'https://i.pravatar.cc/150?img=47',
         score: cohort.contains('JEE') ? 288 : 711, maxScore: cohort.contains('JEE') ? 300 : 720,
         percentile: 98.75, accuracy: 97.5, questionsAttempted: 180, correctQuestions: 175, wrongQuestions: 5, points: 7110,
         rankChange: 2, isCrownWinner: true, crownType: 'silver',
       ),
       LeaderboardStudent(
-        rank: 3, name: 'Rohan Gupta', coaching: 'Cosmyra', avatarUrl: 'https://i.pravatar.cc/150?img=12',
+        rank: 3, name: 'Rohan Gupta', coaching: 'neet-jee.in', avatarUrl: 'https://i.pravatar.cc/150?img=12',
         score: cohort.contains('JEE') ? 281 : 705, maxScore: cohort.contains('JEE') ? 300 : 720,
         percentile: 97.92, accuracy: 96.8, questionsAttempted: 180, correctQuestions: 172, wrongQuestions: 8, points: 7050,
         rankChange: -1, isCrownWinner: true, crownType: 'bronze',

@@ -107,7 +107,7 @@ class _AdminPromoDropdownScreenState extends State<AdminPromoDropdownScreen> {
   void _applyPreset(String preset) {
     if (preset == 'download_app') {
       _selectedType = 'download_app';
-      _titleCtrl.text = '📱 Download Cosmyra NEET & JEE Official Android App';
+      _titleCtrl.text = '📱 Download neet-jee.in Official Android App';
       _textCtrl.text = 'Practice 50,000+ NTA questions, mock test series & PYQs anywhere on your phone!';
       _actionLabelCtrl.text = 'Download App (.apk)';
       _actionUrlCtrl.text = 'https://neet-jee.in/app-release.apk';

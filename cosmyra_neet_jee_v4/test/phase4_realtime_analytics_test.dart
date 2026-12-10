@@ -10,14 +10,14 @@ void main() {
 
     final testAdmin = UserProfileModel(
       id: 'admin_usr_001',
-      email: 'admin@cosmyra.edtech',
+      email: 'admin@neet-jee.in',
       fullName: 'Super Admin',
       role: 'superadmin',
     );
 
     final testStudent = UserProfileModel(
       id: 'student_usr_001',
-      email: 'student@cosmyra.edtech',
+      email: 'student@neet-jee.in',
       fullName: 'Aarav Sharma',
       role: 'student',
     );

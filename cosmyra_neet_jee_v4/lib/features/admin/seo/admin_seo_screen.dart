@@ -552,11 +552,11 @@ class _AdminSeoScreenState extends State<AdminSeoScreen> with SingleTickerProvid
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _textField(controller: _siteNameCtrl, label: 'Website / Brand Name *', hint: 'Cosmyra NEET JEE'),
+                    _textField(controller: _siteNameCtrl, label: 'Website / Brand Name *', hint: 'neet-jee.in'),
                     const SizedBox(height: 14),
-                    _textField(controller: _websiteTitleCtrl, label: 'Main Website Title *', hint: 'Cosmyra NEET JEE | India\'s Best Exam Preparation Platform'),
+                    _textField(controller: _websiteTitleCtrl, label: 'Main Website Title *', hint: 'neet-jee.in | India\'s Best Exam Preparation Platform'),
                     const SizedBox(height: 14),
-                    _textField(controller: _metaTitleCtrl, label: 'Default Meta Title (Fallback for all pages)', hint: 'Cosmyra NEET JEE - Practice Today, Achieve Tomorrow'),
+                    _textField(controller: _metaTitleCtrl, label: 'Default Meta Title (Fallback for all pages)', hint: 'neet-jee.in - Practice Today, Achieve Tomorrow'),
                     const SizedBox(height: 14),
                     _textField(
                       controller: _metaDescCtrl,
@@ -565,7 +565,7 @@ class _AdminSeoScreenState extends State<AdminSeoScreen> with SingleTickerProvid
                       maxLines: 3,
                     ),
                     const SizedBox(height: 14),
-                    _textField(controller: _keywordsCtrl, label: 'Default Meta Keywords (Comma separated)', hint: 'NEET 2026, JEE Main, Mock Tests, Cosmyra'),
+                    _textField(controller: _keywordsCtrl, label: 'Default Meta Keywords (Comma separated)', hint: 'NEET 2026, JEE Main, Mock Tests, neet-jee.in'),
                     const SizedBox(height: 14),
                     _textField(controller: _canonicalUrlCtrl, label: 'Canonical Base URL *', hint: 'https://neet-jee.in'),
                   ],
@@ -579,7 +579,7 @@ class _AdminSeoScreenState extends State<AdminSeoScreen> with SingleTickerProvid
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _textField(controller: _ogTitleCtrl, label: 'Default Open Graph Title', hint: 'Cosmyra NEET JEE | Ace Your Medical & Engineering Entrance'),
+                    _textField(controller: _ogTitleCtrl, label: 'Default Open Graph Title', hint: 'neet-jee.in | Ace Your Medical & Engineering Entrance'),
                     const SizedBox(height: 14),
                     _textField(controller: _ogDescCtrl, label: 'Default Open Graph Description', hint: 'Join thousands of students cracking NEET & JEE...', maxLines: 2),
                     const SizedBox(height: 14),
@@ -616,7 +616,7 @@ class _AdminSeoScreenState extends State<AdminSeoScreen> with SingleTickerProvid
                   children: [
                     Row(
                       children: [
-                        Expanded(child: _textField(controller: _orgNameCtrl, label: 'Organization Legal Name', hint: 'Cosmyra Technologies Pvt. Ltd.')),
+                        Expanded(child: _textField(controller: _orgNameCtrl, label: 'Organization Legal Name', hint: 'neet-jee.in')),
                         const SizedBox(width: 14),
                         Expanded(child: _textField(controller: _orgEmailCtrl, label: 'Support / Contact Email', hint: 'support@neet-jee.in')),
                       ],
@@ -626,7 +626,7 @@ class _AdminSeoScreenState extends State<AdminSeoScreen> with SingleTickerProvid
                       children: [
                         Expanded(child: _textField(controller: _orgPhoneCtrl, label: 'Support Phone Number', hint: '+91 98765 43210')),
                         const SizedBox(width: 14),
-                        Expanded(child: _textField(controller: _orgLogoCtrl, label: 'Organization Logo URL', hint: 'https://neet-jee.in/assets/images/cosmyra_logo.png')),
+                        Expanded(child: _textField(controller: _orgLogoCtrl, label: 'Organization Logo URL', hint: 'https://neet-jee.in/assets/images/neet_jee_logo.png')),
                       ],
                     ),
                   ],

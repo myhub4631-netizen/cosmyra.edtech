@@ -1,5 +1,5 @@
 /**
- * Cosmyra NEET JEE - Live SEO & Tracking Pre-Render Injector
+ * neet-jee.in - Live SEO & Tracking Pre-Render Injector
  * Dynamically loads verification meta tags, GA4, AdSense, Tawk.to, Custom Scripts & Pre-render metadata
  */
 (function() {

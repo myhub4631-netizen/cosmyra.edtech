@@ -436,7 +436,7 @@ class _AdminChaptersTopicsScreenState extends State<AdminChaptersTopicsScreen> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: const [
-                    Text('Cosmyra Edu', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                    Text('neet-jee.in', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
                     Text('Admin Panel', style: TextStyle(color: Color(0xFF94A3B8), fontSize: 11)),
                   ],
                 ),

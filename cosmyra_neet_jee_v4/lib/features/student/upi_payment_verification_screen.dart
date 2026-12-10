@@ -118,7 +118,7 @@ class _UpiPaymentVerificationScreenState extends State<UpiPaymentVerificationScr
       _payeeName = 'Mahboob Hasan';
     }
 
-    _upiUrl = 'upi://pay?pa=$_upiId&pn=${Uri.encodeComponent(_payeeName)}&am=${_totalAmount.toStringAsFixed(2)}&tn=${Uri.encodeComponent('Cosmyra Order Enrollment')}&cu=INR';
+    _upiUrl = 'upi://pay?pa=$_upiId&pn=${Uri.encodeComponent(_payeeName)}&am=${_totalAmount.toStringAsFixed(2)}&tn=${Uri.encodeComponent('neet-jee.in Order Enrollment')}&cu=INR';
 
     if (mounted) {
       setState(() => _isLoading = false);

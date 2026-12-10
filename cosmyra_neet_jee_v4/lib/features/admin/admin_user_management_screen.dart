@@ -627,7 +627,7 @@ class _AdminUserManagementScreenState extends State<AdminUserManagementScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Cosmyra Admin',
+                      'neet-jee.in Admin',
                       style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
                     ),
                     Text(
@@ -819,7 +819,7 @@ class _AdminUserManagementScreenState extends State<AdminUserManagementScreen> {
           const Icon(Icons.menu, color: Color(0xFF64748B), size: 20),
           const SizedBox(width: 12),
           const Text(
-            'Cosmyra Admin',
+            'neet-jee.in Admin',
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF0F172A)),
           ),
           const SizedBox(width: 32),

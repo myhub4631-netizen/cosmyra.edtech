@@ -3739,7 +3739,7 @@ class _AdminBulkUploadStep2ScreenState extends State<AdminBulkUploadStep2Screen>
               ),
               const SizedBox(width: 10),
               Text(
-                'Cosmyra Edu Admin',
+                'neet-jee.in Admin',
                 style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.bold, color: const Color(0xFF0F172A)),
               ),
             ],

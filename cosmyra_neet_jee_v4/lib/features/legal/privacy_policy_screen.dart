@@ -41,7 +41,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
         backgroundColor: Colors.white,
         elevation: 0.5,
         title: Image.asset(
-          'assets/images/cosmyra_logo.png',
+          'assets/images/neet_jee_logo.png',
           height: 32,
           fit: BoxFit.contain,
         ),
@@ -137,13 +137,13 @@ const String defaultPrivacyPolicyText = '''Privacy Policy
 
 Effective Date: September 3, 2026
 
-Privacy Policy for Cosmyra NEET JEE
+Privacy Policy for neet-jee.in
 
-Cosmyra Technologies Pvt. Ltd. ("Cosmyra", "we", "our", or "us") operates Cosmyra NEET JEE / ExamPrep, an educational platform designed to help students prepare for NEET, JEE and other competitive examinations through practice questions, tests, previous-year questions, performance analytics, study tools and related educational services.
+neet-jee.in ("neet-jee.in", "we", "our", or "us") operates neet-jee.in / ExamPrep, an educational platform designed to help students prepare for NEET, JEE and other competitive examinations through practice questions, tests, previous-year questions, performance analytics, study tools and related educational services.
 
 This Privacy Policy explains how we collect, use, store, protect and disclose information when you use our website, mobile application and related services.
 
-By using Cosmyra NEET JEE, you agree to the practices described in this Privacy Policy.
+By using neet-jee.in, you agree to the practices described in this Privacy Policy.
 
 1. Information We Collect
 
@@ -170,7 +170,7 @@ Depending on the permissions granted and the Google authentication configuration
 • Google account identifier associated with the authentication
 
 We use this information to:
-• Create or identify your Cosmyra account
+• Create or identify your neet-jee.in account
 • Authenticate you securely
 • Maintain your user profile
 • Provide access to your account and educational services
@@ -189,7 +189,7 @@ We may automatically collect limited technical information necessary to operate,
 We use collected information to authenticate users, deliver NEET and JEE educational content, calculate scores, maintain practice history, provide analytics, detect abuse, and comply with legal obligations.
 
 5. How We Use Google User Data
-If you use Google Sign-In, Google user information received by Cosmyra is used only for purposes related to providing and operating the requested authentication and account features.
+If you use Google Sign-In, Google user information received by neet-jee.in is used only for purposes related to providing and operating the requested authentication and account features.
 • We do not sell Google user data.
 • We do not use Google user data for advertising or sell it to advertising networks or data brokers.
 • We do not use Google user data for creditworthiness, lending or similar purposes.
@@ -200,7 +200,7 @@ Our handling of Google user data follows the applicable Google API Services User
 We do not sell your personal information. We may share limited information with trusted service providers when necessary to operate our platform (such as cloud hosting, databases, authentication, error monitoring).
 
 7. Leaderboards and Public Information
-Cosmyra may provide optional leaderboard and ranking features displaying scores, percentiles, and ranks to participating students.
+neet-jee.in may provide optional leaderboard and ranking features displaying scores, percentiles, and ranks to participating students.
 
 8. Data Storage and Security
 We take reasonable technical and organizational measures to protect personal information using HTTPS/TLS encryption and secure cloud infrastructure.
@@ -209,7 +209,7 @@ We take reasonable technical and organizational measures to protect personal inf
 We retain information for as long as reasonably necessary to provide our services and preserve educational history.
 
 10. Account and Data Deletion
-You may request deletion of your Cosmyra account and associated personal information by contacting us at cosmyra.in@gmail.com.
+You may request deletion of your neet-jee.in account and associated personal information by contacting us at cosmyra.in@gmail.com.
 
 11. Children's Privacy
 We do not knowingly request unnecessary personal information from children. Parents or guardians should assist minors in using educational services.
@@ -227,14 +227,14 @@ Material changes will be published with a revised "Effective Date."
 You may request access, correction, or deletion of your personal data at any time.
 
 16. Contact Us
-Cosmyra Technologies Pvt. Ltd.
-Product: Cosmyra NEET JEE / ExamPrep
+neet-jee.in
+Product: neet-jee.in / ExamPrep
 Website: neet-jee.in
-Email: cosmyra.in@gmail.com
+Email: support@neet-jee.in
 Subject: Privacy / Data Deletion Request
 
 Google User Data Disclosure
-Cosmyra does not sell Google user data and does not use Google user data for advertising.
+neet-jee.in does not sell Google user data and does not use Google user data for advertising.
 
 Last Updated: September 3, 2026
 Effective: September 3, 2026''';

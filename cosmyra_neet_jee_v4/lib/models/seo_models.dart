@@ -81,19 +81,19 @@ class SeoGlobalSettingsModel {
 
   SeoGlobalSettingsModel({
     this.id = 'e2d3c4b5-a6b7-4c8d-9e0f-1a2b3c4d5e6f',
-    this.siteName = 'Cosmyra NEET JEE',
-    this.websiteTitle = 'Cosmyra NEET JEE | India\'s Premier Exam Preparation Platform',
-    this.defaultMetaTitle = 'Cosmyra NEET JEE - Practice Today, Achieve Tomorrow',
-    this.defaultMetaDescription = 'Cosmyra NEET JEE provides comprehensive online exam prep with high-yield question banks, full-length mock tests, detailed analytics, and expert-crafted study materials.',
-    this.defaultKeywords = 'NEET 2026, JEE 2026, NEET preparation, JEE Main, mock tests, question bank, test series, Cosmyra',
+    this.siteName = 'neet-jee.in',
+    this.websiteTitle = 'neet-jee.in | India\'s Premier Exam Preparation Platform',
+    this.defaultMetaTitle = 'neet-jee.in - Practice Today, Achieve Tomorrow',
+    this.defaultMetaDescription = 'neet-jee.in provides comprehensive online exam prep with high-yield question banks, full-length mock tests, detailed analytics, and expert-crafted study materials.',
+    this.defaultKeywords = 'NEET 2026, JEE 2026, NEET preparation, JEE Main, mock tests, question bank, test series, neet-jee.in',
     this.canonicalBaseUrl = 'https://neet-jee.in',
-    this.defaultOgTitle = 'Cosmyra NEET JEE | Ace Your Medical & Engineering Entrance',
-    this.defaultOgDescription = 'Join thousands of students cracking NEET & JEE with Cosmyra\'s AI-powered practice engine and top faculty test series.',
+    this.defaultOgTitle = 'neet-jee.in | Ace Your Medical & Engineering Entrance',
+    this.defaultOgDescription = 'Join thousands of students cracking NEET & JEE with neet-jee.in\'s AI-powered practice engine and top faculty test series.',
     this.defaultOgImage = 'https://neet-jee.in/icons/Icon-512.png',
     this.twitterCardType = 'summary_large_image',
     this.twitterSiteHandle = '@cosmyra_edu',
-    this.organizationName = 'Cosmyra Technologies Pvt. Ltd.',
-    this.organizationLogoUrl = 'https://neet-jee.in/assets/images/cosmyra_logo.png',
+    this.organizationName = 'neet-jee.in',
+    this.organizationLogoUrl = 'https://neet-jee.in/assets/images/neet_jee_logo.png',
     this.organizationContactEmail = 'support@neet-jee.in',
     this.organizationPhone = '+91 98765 43210',
     this.robotsTxtContent = '''User-agent: *
@@ -141,15 +141,15 @@ Sitemap: https://neet-jee.in/sitemap.xml''',
     this.emergencyKillSwitch = false,
     this.currentVersion = 1,
     DateTime? updatedAt,
-    this.updatedBy = 'Cosmyra Superadmin',
+    this.updatedBy = 'neet-jee.in Superadmin',
   }) : updatedAt = updatedAt ?? DateTime.now();
 
   factory SeoGlobalSettingsModel.fromJson(Map<String, dynamic> json) {
     return SeoGlobalSettingsModel(
       id: json['id']?.toString() ?? 'e2d3c4b5-a6b7-4c8d-9e0f-1a2b3c4d5e6f',
-      siteName: json['site_name']?.toString() ?? 'Cosmyra NEET JEE',
-      websiteTitle: json['website_title']?.toString() ?? 'Cosmyra NEET JEE | India\'s Premier Exam Preparation Platform',
-      defaultMetaTitle: json['default_meta_title']?.toString() ?? 'Cosmyra NEET JEE - Practice Today, Achieve Tomorrow',
+      siteName: json['site_name']?.toString() ?? 'neet-jee.in',
+      websiteTitle: json['website_title']?.toString() ?? 'neet-jee.in | India\'s Premier Exam Preparation Platform',
+      defaultMetaTitle: json['default_meta_title']?.toString() ?? 'neet-jee.in - Practice Today, Achieve Tomorrow',
       defaultMetaDescription: json['default_meta_description']?.toString() ?? '',
       defaultKeywords: json['default_keywords']?.toString() ?? '',
       canonicalBaseUrl: json['canonical_base_url']?.toString() ?? 'https://neet-jee.in',
@@ -158,7 +158,7 @@ Sitemap: https://neet-jee.in/sitemap.xml''',
       defaultOgImage: json['default_og_image']?.toString() ?? '',
       twitterCardType: json['twitter_card_type']?.toString() ?? 'summary_large_image',
       twitterSiteHandle: json['twitter_site_handle']?.toString() ?? '@cosmyra_edu',
-      organizationName: json['organization_name']?.toString() ?? 'Cosmyra Technologies Pvt. Ltd.',
+      organizationName: json['organization_name']?.toString() ?? 'neet-jee.in',
       organizationLogoUrl: json['organization_logo_url']?.toString() ?? '',
       organizationContactEmail: json['organization_contact_email']?.toString() ?? '',
       organizationPhone: json['organization_phone']?.toString() ?? '',
@@ -201,7 +201,7 @@ Sitemap: https://neet-jee.in/sitemap.xml''',
       emergencyKillSwitch: json['emergency_kill_switch'] == true,
       currentVersion: (json['current_version'] as num?)?.toInt() ?? 1,
       updatedAt: json['updated_at'] != null ? DateTime.tryParse(json['updated_at'].toString()) ?? DateTime.now() : DateTime.now(),
-      updatedBy: json['updated_by']?.toString() ?? 'Cosmyra Superadmin',
+      updatedBy: json['updated_by']?.toString() ?? 'neet-jee.in Superadmin',
     );
   }
 
@@ -411,7 +411,7 @@ class SeoCustomScriptModel {
     this.environment = 'production',
     required this.createdAt,
     required this.updatedAt,
-    this.updatedBy = 'Cosmyra Superadmin',
+    this.updatedBy = 'neet-jee.in Superadmin',
   });
 
   factory SeoCustomScriptModel.fromJson(Map<String, dynamic> json) {
@@ -427,7 +427,7 @@ class SeoCustomScriptModel {
       environment: json['environment']?.toString() ?? 'production',
       createdAt: json['created_at'] != null ? DateTime.tryParse(json['created_at'].toString()) ?? DateTime.now() : DateTime.now(),
       updatedAt: json['updated_at'] != null ? DateTime.tryParse(json['updated_at'].toString()) ?? DateTime.now() : DateTime.now(),
-      updatedBy: json['updated_by']?.toString() ?? 'Cosmyra Superadmin',
+      updatedBy: json['updated_by']?.toString() ?? 'neet-jee.in Superadmin',
     );
   }
 

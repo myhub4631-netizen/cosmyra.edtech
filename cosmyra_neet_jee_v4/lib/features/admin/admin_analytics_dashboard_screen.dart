@@ -14,7 +14,7 @@ import 'admin_dashboard_screen.dart';
 import 'admin_user_management_screen.dart';
 import 'admin_hierarchy_screen.dart';
 
-/// Complete Production-Grade Analytics and KPI Dashboard for Cosmyra Neet Jee Admin
+/// Complete Production-Grade Analytics and KPI Dashboard for neet-jee.in Admin
 class AdminAnalyticsDashboardScreen extends StatefulWidget {
   final UserProfileModel? userProfile;
 
@@ -555,7 +555,7 @@ class _AdminAnalyticsDashboardScreenState extends State<AdminAnalyticsDashboardS
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Cosmyra Admin', style: GoogleFonts.plusJakartaSans(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15)),
+                    Text('neet-jee.in Admin', style: GoogleFonts.plusJakartaSans(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15)),
                     Text('KPI & Analytics Center', style: GoogleFonts.inter(color: const Color(0xFF94A3B8), fontSize: 11)),
                   ],
                 ),

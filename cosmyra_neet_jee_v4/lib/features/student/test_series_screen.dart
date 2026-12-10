@@ -1097,11 +1097,11 @@ class _TestSeriesScreenState extends State<TestSeriesScreen> {
           // Logo (if mobile or small screen)
           if (screenWidth < 992) ...[
             Image.asset(
-              'assets/images/cosmyra_logo.png',
+              'assets/images/neet_jee_logo.png',
               height: 32,
               fit: BoxFit.contain,
               errorBuilder: (_, __, ___) => Image.network(
-                'https://neet-jee.in/assets/images/cosmyra_logo.png',
+                'https://neet-jee.in/assets/images/neet_jee_logo.png',
                 height: 32,
                 fit: BoxFit.contain,
               ),
@@ -1231,11 +1231,11 @@ class _TestSeriesScreenState extends State<TestSeriesScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
             child: Image.asset(
-              'assets/images/cosmyra_logo.png',
+              'assets/images/neet_jee_logo.png',
               height: 38,
               fit: BoxFit.contain,
               errorBuilder: (_, __, ___) => Image.network(
-                'https://neet-jee.in/assets/images/cosmyra_logo.png',
+                'https://neet-jee.in/assets/images/neet_jee_logo.png',
                 height: 38,
                 fit: BoxFit.contain,
               ),

@@ -170,7 +170,7 @@ class HeaderConfig {
   factory HeaderConfig.defaultConfig() {
     return const HeaderConfig(
       logoUrl: '',
-      brandName: 'Cosmyra NEET | JEE',
+      brandName: 'neet-jee.in',
       stickyHeader: true,
       announcementBarText: '🚀 Early Bird Offer: Up to 85% OFF on NEET & JEE 2026 Test Series!',
       showAnnouncementBar: true,
@@ -191,7 +191,7 @@ class HeaderConfig {
   factory HeaderConfig.fromJson(Map<String, dynamic> json) {
     return HeaderConfig(
       logoUrl: json['logoUrl'] ?? '',
-      brandName: json['brandName'] ?? 'Cosmyra NEET | JEE',
+      brandName: json['brandName'] ?? 'neet-jee.in',
       stickyHeader: json['stickyHeader'] ?? true,
       announcementBarText: json['announcementBarText'] ?? '🚀 Early Bird Offer: Up to 85% OFF on NEET & JEE 2026 Test Series!',
       showAnnouncementBar: json['showAnnouncementBar'] ?? true,
@@ -659,7 +659,7 @@ class CtaBannerConfig {
   factory CtaBannerConfig.defaultConfig() {
     return const CtaBannerConfig(
       isVisible: true,
-      title: 'New to Cosmyra NEET | JEE?',
+      title: 'New to neet-jee.in?',
       description: 'Create your free account today and get instant access to free mock tests, PYQ banks & AI analytics.',
       buttonLabel: 'Create Free Account',
       buttonDestination: '/signup',
@@ -670,7 +670,7 @@ class CtaBannerConfig {
   factory CtaBannerConfig.fromJson(Map<String, dynamic> json) {
     return CtaBannerConfig(
       isVisible: json['isVisible'] ?? true,
-      title: json['title'] ?? 'New to Cosmyra NEET | JEE?',
+      title: json['title'] ?? 'New to neet-jee.in?',
       description: json['description'] ?? 'Create your free account today and get instant access to free mock tests, PYQ banks & AI analytics.',
       buttonLabel: json['buttonLabel'] ?? 'Create Free Account',
       buttonDestination: json['buttonDestination'] ?? '/signup',
@@ -704,8 +704,8 @@ class FooterConfig {
   factory FooterConfig.defaultConfig() {
     return const FooterConfig(
       isVisible: true,
-      brandDescription: "Cosmyra Technologies — India's premier AI-powered exam preparation platform for NEET & JEE.",
-      copyrightText: '© 2026 Cosmyra Technologies Pvt. Ltd. All rights reserved.',
+      brandDescription: "neet-jee.in — India's premier AI-powered exam preparation platform for NEET & JEE.",
+      copyrightText: '© 2026 neet-jee.in All rights reserved.',
       footerLinks: [
         FooterLinkConfig(label: 'Home', destination: '/'),
         FooterLinkConfig(label: 'About Us', destination: '/about'),
@@ -722,8 +722,8 @@ class FooterConfig {
   factory FooterConfig.fromJson(Map<String, dynamic> json) {
     return FooterConfig(
       isVisible: json['isVisible'] ?? true,
-      brandDescription: json['brandDescription'] ?? "Cosmyra Technologies — India's premier AI-powered exam preparation platform for NEET & JEE.",
-      copyrightText: json['copyrightText'] ?? '© 2026 Cosmyra Technologies Pvt. Ltd. All rights reserved.',
+      brandDescription: json['brandDescription'] ?? "neet-jee.in — India's premier AI-powered exam preparation platform for NEET & JEE.",
+      copyrightText: json['copyrightText'] ?? '© 2026 neet-jee.in All rights reserved.',
       footerLinks: json['footerLinks'] != null
           ? (json['footerLinks'] as List).map((e) => FooterLinkConfig.fromJson(Map<String, dynamic>.from(e))).toList()
           : FooterConfig.defaultConfig().footerLinks,

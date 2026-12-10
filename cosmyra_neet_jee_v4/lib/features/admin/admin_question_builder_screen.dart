@@ -424,7 +424,7 @@ class _AdminQuestionBuilderScreenState extends State<AdminQuestionBuilderScreen>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Cosmyra Edu',
+                        'neet-jee.in',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,

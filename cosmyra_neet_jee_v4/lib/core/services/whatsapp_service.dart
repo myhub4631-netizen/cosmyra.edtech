@@ -216,14 +216,14 @@ class WhatsAppService {
   /// 1. Welcome WhatsApp Message
   String buildWelcomeMessage({required String userName}) {
     return '''
-👋 Hello $userName! Welcome to *Cosmyra Edu* 🚀
+👋 Hello $userName! Welcome to *neet-jee.in* 🚀
 
 Your account is now active! You now have access to:
 ✅ 100% NTA Pattern Mock Tests
 ✅ NEET & JEE Chapterwise PYQs
 ✅ Real-Time AI Scorecards & Rank Predictor
 
-Start practicing now on https://cosmyra.edu
+Start practicing now on https://neet-jee.in
 Happy Learning! 📚
 ''';
   }
@@ -238,14 +238,14 @@ Happy Learning! 📚
     return '''
 🎉 *Order Confirmed!*
 
-Hi $userName, thank you for purchasing on *Cosmyra Edu*!
+Hi $userName, thank you for purchasing on *neet-jee.in*!
 
 📦 *Order ID:* $orderId
 📘 *Item:* $firstItemTitle
 💳 *Amount Paid:* ₹${totalAmount.toStringAsFixed(2)}
 ⚡ *Status:* Active & Instant Access Granted!
 
-Start your test series now: https://cosmyra.edu/my-tests
+Start your test series now: https://neet-jee.in/my-tests
 ''';
   }
 
@@ -259,14 +259,14 @@ Start your test series now: https://cosmyra.edu/my-tests
     return '''
 ⚠️ *Payment Due Notice*
 
-Hi $userName, you have a pending payment on *Cosmyra Edu*.
+Hi $userName, you have a pending payment on *neet-jee.in*.
 
 🆔 *Order ID:* $orderId
 📚 *Course/Test:* $itemTitle
 💰 *Amount Due:* ₹${amountDue.toStringAsFixed(2)}
 
 Please complete your payment to continue your preparation without interruption:
-👉 https://cosmyra.edu/checkout?order_id=$orderId
+👉 https://neet-jee.in/checkout?order_id=$orderId
 ''';
   }
 
@@ -275,7 +275,7 @@ Please complete your payment to continue your preparation without interruption:
     required String userName,
     required String firstItemTitle,
     required double subtotal,
-    String couponCode = 'COSMYRA20',
+    String couponCode = 'NEETJEE20',
   }) {
     return '''
 🛒 *Did you forget something in your cart?*
@@ -285,7 +285,7 @@ Hi $userName, your test series *$firstItemTitle* is waiting in your cart!
 🎁 *Special Discount for You:*
 Use coupon code *$couponCode* at checkout to get an instant discount!
 
-Complete your order now: https://cosmyra.edu/cart
+Complete your order now: https://neet-jee.in/cart
 ''';
   }
 
@@ -295,7 +295,7 @@ Complete your order now: https://cosmyra.edu/cart
     required String resetCode,
   }) {
     return '''
-🔐 *Cosmyra Edu Security OTP*
+🔐 *neet-jee.in Security OTP*
 
 Hi $userName, your password reset verification code is:
 
@@ -312,7 +312,7 @@ Hi $userName, your password reset verification code is:
     required String link,
   }) {
     return '''
-📢 *$headline* - *Cosmyra Edu Update*
+📢 *$headline* - *neet-jee.in Update*
 
 $bodyText
 
@@ -383,7 +383,7 @@ $bodyText
     required String userName,
     required String firstItemTitle,
     required double subtotal,
-    String couponCode = 'COSMYRA20',
+    String couponCode = 'NEETJEE20',
   }) async {
     final text = buildCartRecoveryMessage(
       userName: userName,
