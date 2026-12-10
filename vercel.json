@@ -86,16 +86,12 @@
   ],
   "rewrites": [
     {
-      "source": "/",
-      "destination": "/home.html"
-    },
-    {
       "source": "/admin/order",
-      "destination": "/index.html"
+      "destination": "/app.html"
     },
     {
       "source": "/admin/orders",
-      "destination": "/index.html"
+      "destination": "/app.html"
     },
     {
       "source": "/privacy-policy",
@@ -115,7 +111,7 @@
     },
     {
       "source": "/:path*",
-      "destination": "/index.html"
+      "destination": "/app.html"
     }
   ]
 }
