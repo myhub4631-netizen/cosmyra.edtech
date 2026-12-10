@@ -320,9 +320,9 @@ class LandingPageScreen extends StatelessWidget {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
-                            '© 2026 Neet-Jee.in. All rights reserved.',
+                            '© 2026 Neet-Jee.in — Strictly an educational NEET & JEE exam preparation platform (text & MCQ practice only; no AI image generation).',
                             style: GoogleFonts.inter(
-                              fontSize: 14,
+                              fontSize: 13,
                               color: AppColors.textSecondary,
                             ),
                           ),
