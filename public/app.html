@@ -82,6 +82,13 @@
     </p>
   </main>
   <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        for (var i = 0; i < regs.length; i++) {
+          regs[i].unregister();
+        }
+      });
+    }
     window.addEventListener('flutter-first-frame', function () {
       var shell = document.getElementById('seo-landing-shell');
       if (shell) {
@@ -92,6 +99,6 @@
       }
     });
   </script>
-  <script src="flutter_bootstrap.js?v=20261010_230600" async></script>
+  <script src="flutter_bootstrap.js?v=20261210_2245" async></script>
 </body>
 </html>
