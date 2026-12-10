@@ -86,6 +86,10 @@
   ],
   "rewrites": [
     {
+      "source": "/",
+      "destination": "/home.html"
+    },
+    {
       "source": "/admin/order",
       "destination": "/index.html"
     },
