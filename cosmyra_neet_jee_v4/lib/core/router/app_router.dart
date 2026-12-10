@@ -368,10 +368,6 @@ final GoRouter appRouter = GoRouter(
         final role = session?.role.toLowerCase() ?? '';
         final bool isAdmin = role == 'admin' || role == 'superadmin' || (session?.isAdmin ?? false) || (session?.isSuperAdmin ?? false);
         return isAdmin ? '/admin' : '/dashboard';
-      } else {
-        if (path == '/' || path == '/landing') {
-          return '/login';
-        }
       }
     }
 
@@ -448,19 +444,7 @@ final GoRouter appRouter = GoRouter(
     // =========================================================================
     GoRoute(
       path: '/',
-      builder: (context, state) => AuthScreen(
-        initialIsLogin: true,
-        onAuthSuccess: (userProfile) {
-          final redirect = state.uri.queryParameters['redirect'];
-          if (redirect != null && redirect.trim().isNotEmpty && redirect != '/login' && redirect != '/signup') {
-            context.go(redirect);
-          } else if (userProfile.isAdmin || userProfile.isSuperAdmin) {
-            context.go('/admin');
-          } else {
-            context.go('/dashboard');
-          }
-        },
-      ),
+      builder: (context, state) => const LandingPageScreen(),
     ),
     GoRoute(
       path: '/landing',
