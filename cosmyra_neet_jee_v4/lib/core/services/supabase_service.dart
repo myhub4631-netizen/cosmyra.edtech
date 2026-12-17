@@ -8917,13 +8917,28 @@ class SupabaseService {
             if (raw is List) {
               for (var ts in raw) {
                 if (ts is Map && ts['tests'] is List) {
-                  for (var t in (ts['tests'] as List)) {
+                  final testsList = ts['tests'] as List;
+                  for (var t in testsList) {
                     if (t is Map) {
                       final id = (t['id'] ?? t['paper_id'] ?? '').toString();
                       final name = (t['title'] ?? t['name'] ?? '').toString().trim().toLowerCase();
                       if (id == paperId || id == paperUuid || (targetName.isNotEmpty && name == targetName.toLowerCase())) {
                         customPaperMeta = Map<String, dynamic>.from(t);
                         break;
+                      }
+                    }
+                  }
+                  // Fallback: if caller passed the Test Series ID or series title itself, resolve to its first test
+                  if (customPaperMeta == null && testsList.isNotEmpty) {
+                    final tsId = (ts['id'] ?? '').toString();
+                    final tsName = (ts['title'] ?? ts['name'] ?? '').toString().trim().toLowerCase();
+                    if (tsId == paperId || tsId == paperUuid || (targetName.isNotEmpty && tsName == targetName.toLowerCase())) {
+                      final firstTest = testsList.firstWhere(
+                        (t) => t is Map && ((t['question_ids'] is List && (t['question_ids'] as List).isNotEmpty) || (t['paper_id'] ?? t['id'] ?? '').toString().isNotEmpty),
+                        orElse: () => testsList.first,
+                      );
+                      if (firstTest is Map) {
+                        customPaperMeta = Map<String, dynamic>.from(firstTest);
                       }
                     }
                   }
