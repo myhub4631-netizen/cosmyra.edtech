@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import 'package:file_picker/file_picker.dart';
 
 import '../../core/services/supabase_service.dart';
 import '../../shared/utils/neet_subject_helper.dart';
+import '../../shared/utils/json_question_parser.dart';
 import '../../shared/widgets/smart_image.dart';
 import '../../shared/widgets/solution_video_player.dart';
 import '../../shared/widgets/latex_view.dart';
@@ -670,7 +672,7 @@ class _AdminBulkUploadStep2ScreenState extends State<AdminBulkUploadStep2Screen>
           topic: qMap['topic'] ?? '',
           chapterTopic: qMap['chapter'] ?? '',
           chapterId: qMap['chapter_id']?.toString() ?? '',
-          isSaved: true,
+          isSaved: qMap['is_json_import'] == true ? false : true,
           availableIn: defaultAvailableIn,
         ));
       }
@@ -3676,6 +3678,83 @@ class _AdminBulkUploadStep2ScreenState extends State<AdminBulkUploadStep2Screen>
     );
   }
 
+  Future<void> _importQuestionsFromJsonFile() async {
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['json'],
+        withData: true,
+      );
+      if (result == null || result.files.isEmpty) return;
+      final file = result.files.single;
+      if (file.bytes == null) return;
+
+      final rawJson = utf8.decode(file.bytes!);
+      final String defaultSubj = (_paperData?['subject'] ?? 'Physics').toString();
+      final String defaultPos = (_paperData?['positiveMarks'] ?? '4').toString();
+      final String defaultNeg = (_paperData?['negativeMarks'] ?? '-1').toString();
+      final parsed = JsonQuestionParser.parseQuestions(
+        rawJson,
+        defaultSubject: defaultSubj,
+        defaultPositiveMarks: defaultPos,
+        defaultNegativeMarks: defaultNeg,
+      );
+
+      final List<QuestionItemData> imported = [];
+      for (int i = 0; i < parsed.length; i++) {
+        final qMap = parsed[i];
+        final opts = List<String>.from(qMap['options'] as List);
+        while (opts.length < 4) opts.add('');
+        imported.add(QuestionItemData(
+          id: 'q_json_${DateTime.now().millisecondsSinceEpoch}_$i',
+          number: i + 1,
+          text: (qMap['question_text'] ?? '').toString(),
+          questionImage: qMap['question_image']?.toString(),
+          options: opts,
+          optionImages: const [null, null, null, null],
+          correctOptionIndex: (qMap['correct_option_index'] as num?)?.toInt() ?? -1,
+          explanation: (qMap['explanation'] ?? '').toString(),
+          solutionVideoUrl: qMap['solution_video_url']?.toString(),
+          difficulty: (qMap['difficulty'] ?? 'Medium').toString(),
+          positiveMarks: (qMap['marks'] ?? defaultPos).toString(),
+          negativeMarks: (qMap['negative_marks'] ?? defaultNeg).toString(),
+          questionType: (qMap['question_type'] ?? 'MCQ (Single Correct)').toString(),
+          subject: (qMap['subject'] ?? defaultSubj).toString(),
+          chapter: (qMap['chapter'] ?? '').toString(),
+          topic: (qMap['topic'] ?? '').toString(),
+          chapterTopic: (qMap['chapter'] ?? '').toString(),
+          isSaved: false,
+          availableIn: List<String>.from(_paperDefaultAvailableIn),
+        ));
+      }
+
+      if (imported.isEmpty) return;
+      setState(() {
+        _questionsList = imported;
+        _addedCount = 0;
+        _currentPageIndex = 1;
+        _activeStep2Tab = 'manual';
+      });
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Imported ${imported.length} questions from ${file.name}. Review & save below!'),
+            backgroundColor: const Color(0xFF16A34A),
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('JSON Import Error: ${e.toString().replaceFirst("FormatException: ", "")}'),
+            backgroundColor: const Color(0xFFDC2626),
+          ),
+        );
+      }
+    }
+  }
+
   Widget _buildUploadQuestionsTabContent() {
     return Container(
       padding: const EdgeInsets.all(30),
@@ -3683,20 +3762,16 @@ class _AdminBulkUploadStep2ScreenState extends State<AdminBulkUploadStep2Screen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          const Icon(Icons.cloud_upload_outlined, size: 50, color: Color(0xFF4F46E5)),
+          const Icon(Icons.data_object_rounded, size: 50, color: Color(0xFF4F46E5)),
           const SizedBox(height: 12),
-          Text('Upload Question Paper PDF / Excel / JSON', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.bold, color: const Color(0xFF0F172A))),
+          Text('Upload Questions via JSON File', style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.bold, color: const Color(0xFF0F172A))),
           const SizedBox(height: 6),
-          Text('Import new external questions file directly into this paper.', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF64748B))),
+          Text('Import a .json file containing a "questions" array directly into this paper.', style: GoogleFonts.inter(fontSize: 13, color: const Color(0xFF64748B))),
           const SizedBox(height: 20),
           ElevatedButton.icon(
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('PDF / Excel Bulk Import is active in Admin PDF Import menu.')),
-              );
-            },
-            icon: const Icon(Icons.file_present),
-            label: const Text('Select File to Import'),
+            onPressed: _importQuestionsFromJsonFile,
+            icon: const Icon(Icons.upload_file_rounded),
+            label: const Text('Select JSON File (.json)'),
             style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF4F46E5), foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14)),
           ),
         ],

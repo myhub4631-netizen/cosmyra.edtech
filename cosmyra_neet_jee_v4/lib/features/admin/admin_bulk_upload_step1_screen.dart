@@ -1,9 +1,13 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/services/supabase_service.dart';
 import '../../models/models.dart';
 import '../../shared/utils/neet_subject_helper.dart';
+import '../../shared/utils/json_question_parser.dart';
 import 'admin_bulk_upload_step2_screen.dart';
 
 class AdminBulkUploadStep1Screen extends StatefulWidget {
@@ -112,7 +116,12 @@ class _AdminBulkUploadStep1ScreenState extends State<AdminBulkUploadStep1Screen>
   String _buildPaperMethod = 'existing_pyq'; // 'existing_pyq', 'existing_nta', 'question_bank', 'manual'
 
   // Upload Method Radio
-  String _uploadMethod = 'manual'; // 'manual', 'excel', 'paste'
+  String _uploadMethod = 'manual'; // 'manual', 'excel', 'json', 'paste'
+
+  // JSON File Upload State
+  List<Map<String, dynamic>> _jsonUploadedQuestions = [];
+  String? _jsonFileName;
+  String? _jsonErrorMsg;
 
   // Toggle Switch
   bool _showSectionBreaks = true;
@@ -2192,8 +2201,8 @@ class _AdminBulkUploadStep1ScreenState extends State<AdminBulkUploadStep1Screen>
       'build_paper_method': _buildPaperMethod,
       'questionSourceMode': _questionSourceMode,
       'question_source_mode': _questionSourceMode,
-      'preselectedQuestions': _allDeduplicatedQuestions,
-      'preselected_questions': _allDeduplicatedQuestions,
+      'preselectedQuestions': _uploadMethod == 'json' ? _jsonUploadedQuestions : _allDeduplicatedQuestions,
+      'preselected_questions': _uploadMethod == 'json' ? _jsonUploadedQuestions : _allDeduplicatedQuestions,
       'addedSources': _addedSources,
       'added_sources': _addedSources,
     };
@@ -4372,6 +4381,16 @@ class _AdminBulkUploadStep1ScreenState extends State<AdminBulkUploadStep1Screen>
                     ),
                     const SizedBox(height: 8),
                     _buildRadioButton(
+                      title: 'Upload from JSON File',
+                      value: 'json',
+                      groupValue: _uploadMethod,
+                      onChanged: (val) => setState(() {
+                        _uploadMethod = val!;
+                        _questionSourceMode = 'new';
+                      }),
+                    ),
+                    const SizedBox(height: 8),
+                    _buildRadioButton(
                       title: 'Copy & Paste',
                       value: 'paste',
                       groupValue: _uploadMethod,
@@ -4441,7 +4460,7 @@ class _AdminBulkUploadStep1ScreenState extends State<AdminBulkUploadStep1Screen>
 
               const SizedBox(width: 24),
 
-              // Right Column: Recommended Excel Banner Box or Existing Content Info Badge
+              // Right Column: Existing Content, JSON Upload, or Recommended Excel Banner
               Expanded(
                 flex: 5,
                 child: isExistingMode
@@ -4495,8 +4514,10 @@ class _AdminBulkUploadStep1ScreenState extends State<AdminBulkUploadStep1Screen>
                           ],
                         ),
                       )
-                    : Container(
-                        padding: const EdgeInsets.all(20),
+                    : (_uploadMethod == 'json'
+                        ? _buildJsonUploadPanel()
+                        : Container(
+                            padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
                           color: const Color(0xFFF5F3FF),
                           borderRadius: BorderRadius.circular(10),
@@ -4572,7 +4593,7 @@ class _AdminBulkUploadStep1ScreenState extends State<AdminBulkUploadStep1Screen>
                             ),
                           ],
                         ),
-                      ),
+                      )),
               ),
             ],
           ),
@@ -5045,6 +5066,223 @@ class _AdminBulkUploadStep1ScreenState extends State<AdminBulkUploadStep1Screen>
     );
   }
 
+  Future<void> _pickJsonFileInStep1() async {
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['json'],
+        withData: true,
+      );
+      if (result == null || result.files.isEmpty) return;
+      final file = result.files.single;
+      if (file.bytes == null) {
+        setState(() {
+          _jsonErrorMsg = 'Could not read file bytes for "${file.name}".';
+        });
+        return;
+      }
+
+      final rawJson = utf8.decode(file.bytes!);
+      final String defaultSubj = _subjectPhysics
+          ? 'Physics'
+          : (_subjectChemistry
+              ? 'Chemistry'
+              : (_subjectBotany
+                  ? 'Botany'
+                  : (_subjectZoology ? 'Zoology' : 'Mathematics')));
+      final parsed = JsonQuestionParser.parseQuestions(
+        rawJson,
+        defaultSubject: defaultSubj,
+        defaultPositiveMarks: _positiveMarksCtrl.text.trim().isNotEmpty ? _positiveMarksCtrl.text.trim() : '4',
+        defaultNegativeMarks: _negativeMarksCtrl.text.trim().isNotEmpty ? _negativeMarksCtrl.text.trim() : '-1',
+      );
+
+      setState(() {
+        _jsonUploadedQuestions = parsed;
+        _jsonFileName = file.name;
+        _jsonErrorMsg = null;
+        _questionCountCtrl.text = parsed.length.toString();
+      });
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Loaded ${parsed.length} questions from ${file.name}'),
+            backgroundColor: const Color(0xFF16A34A),
+          ),
+        );
+      }
+    } catch (e) {
+      setState(() {
+        _jsonUploadedQuestions = [];
+        _jsonFileName = null;
+        _jsonErrorMsg = e.toString().replaceFirst('FormatException: ', '');
+      });
+    }
+  }
+
+  void _showSampleJsonDialog() {
+    final sample = JsonQuestionParser.sampleJsonTemplate();
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Sample JSON Question Format'),
+        content: SizedBox(
+          width: 560,
+          child: SingleChildScrollView(
+            child: SelectableText(
+              sample,
+              style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Clipboard.setData(ClipboardData(text: sample));
+              Navigator.of(ctx).pop();
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Sample JSON copied to clipboard!')),
+              );
+            },
+            child: const Text('Copy JSON'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildJsonUploadPanel() {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF5F3FF),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: const Color(0xFFE0E7FF), width: 1),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: const Color(0xFFEEF2FF),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: const Color(0xFFC7D2FE)),
+            ),
+            child: const Icon(
+              Icons.data_object_rounded,
+              color: Color(0xFF4F46E5),
+              size: 24,
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Upload Questions via JSON File',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF4F46E5),
+                  ),
+                ),
+                const SizedBox(height: 3),
+                const Text(
+                  'Select a .json file containing a "questions" array (or root array). Questions will load in Step 2.',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Color(0xFF64748B),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 8,
+                  children: [
+                    ElevatedButton.icon(
+                      onPressed: _pickJsonFileInStep1,
+                      icon: const Icon(Icons.upload_file_rounded, size: 16),
+                      label: Text(_jsonFileName != null ? 'Change JSON File' : 'Select JSON File (.json)'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF4F46E5),
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+                      ),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: _showSampleJsonDialog,
+                      icon: const Icon(Icons.code_rounded, size: 16, color: Color(0xFF4F46E5)),
+                      label: const Text(
+                        'View / Copy Sample JSON',
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF4F46E5)),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        side: const BorderSide(color: Color(0xFF4F46E5), width: 1.2),
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+                      ),
+                    ),
+                  ],
+                ),
+                if (_jsonFileName != null && _jsonUploadedQuestions.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFDCFCE7),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: const Color(0xFF86EFAC)),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.check_circle_rounded, color: Color(0xFF16A34A), size: 18),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            '$_jsonFileName • ${_jsonUploadedQuestions.length} questions ready for Step 2',
+                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF15803D)),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Clear JSON file',
+                          icon: const Icon(Icons.close, size: 16, color: Color(0xFF15803D)),
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(),
+                          onPressed: () => setState(() {
+                            _jsonUploadedQuestions = [];
+                            _jsonFileName = null;
+                          }),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+                if (_jsonErrorMsg != null) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    'Invalid JSON: $_jsonErrorMsg',
+                    style: const TextStyle(fontSize: 12, color: Color(0xFFDC2626), fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   // ==========================================
   // TIP CARD WIDGET
   // ==========================================
@@ -5082,7 +5320,9 @@ class _AdminBulkUploadStep1ScreenState extends State<AdminBulkUploadStep1Screen>
             child: Text(
               isExisting
                   ? 'Tip: Existing Content Selected — Clicking "Create & Build Paper From Existing Content" will create your paper directly from existing questions. No Step 2 manual entry required.'
-                  : 'Tip: Manual Upload Selected — After clicking "Proceed to Add Questions", you will enter and edit questions in Step 2.',
+                  : (_uploadMethod == 'json'
+                      ? 'Tip: JSON Upload Selected — Pick a .json file above to pre-load questions, then click "Proceed to Add Questions" to review, map chapters, and save in Step 2.'
+                      : 'Tip: Manual Upload Selected — After clicking "Proceed to Add Questions", you will enter and edit questions in Step 2.'),
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
