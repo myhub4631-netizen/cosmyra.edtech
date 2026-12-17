@@ -4384,8 +4384,8 @@ class SupabaseService {
 
       try {
         await client.from('test_attempts').insert({
-          'id': attempt.id,
-          'student_id': userId,
+          'id': toValidUuid(attempt.id),
+          'student_id': toValidUuid(userId),
           'mode': 'custom_test',
           'status': 'submitted',
           'started_at': attempt.startedAt.toIso8601String(),
@@ -4401,6 +4401,30 @@ class SupabaseService {
         });
       } catch (e) {
         debugPrint('Supabase table insert failed (fallback to RPC or local): $e');
+      }
+
+      // Sync aggregate practice/test stats to profiles for leaderboard & profile cards
+      try {
+        final String targetUid = toValidUuid(userId);
+        final existingProf = await client
+            .from('profiles')
+            .select('questions_attempted, total_correct')
+            .eq('id', targetUid)
+            .maybeSingle();
+        if (existingProf != null) {
+          final int prevAttempted = (existingProf['questions_attempted'] as num?)?.toInt() ?? 0;
+          final int prevCorrect = (existingProf['total_correct'] as num?)?.toInt() ?? 0;
+          final int newAttempted = prevAttempted + attempt.attemptedCount;
+          final int newCorrect = prevCorrect + attempt.correctCount;
+          final double newAcc = newAttempted > 0 ? ((newCorrect / newAttempted) * 100.0).clamp(0.0, 100.0) : 0.0;
+          await client.from('profiles').update({
+            'questions_attempted': newAttempted,
+            'total_correct': newCorrect,
+            'accuracy': newAcc,
+          }).eq('id', targetUid);
+        }
+      } catch (e) {
+        debugPrint('Notice syncing profile stats after attempt: $e');
       }
 
       // 2. Persist submitted attempt result and user answers in SharedPreferences
@@ -12723,37 +12747,6 @@ class SupabaseService {
         final firstTitle = items.isNotEmpty ? (items[0]['title'] ?? 'Test Series Package') : 'Test Series Package';
         EcommerceAutomationService.instance.triggerPaymentDueFlow(
           orderId: customOrderId,
-          recipientEmail: user.email,
-          userName: user.fullName,
-          phone: user.phoneNumber ?? '',
-          amountDue: totalAmount,
-          itemTitle: firstTitle.toString(),
-        );
-      } catch (e) {
-        debugPrint('Notice executing payment due automation: $e');
-      }
-    }
-
-    return {
-      'order': orderData,
-      'items': items,
-    };
-  }
-
-  /// Extract clean UTR / Transaction Reference number from order record
-  static String extractUtrNumber(Map<String, dynamic> o) {
-    final ordId = (o['order_number'] ?? o['order_id'] ?? o['id'] ?? '').toString().trim();
-
-    // 1. Check explicit UTR fields
-    final directUtr = (o['utr_number'] ?? o['payment_utr'] ?? o['utr'] ?? '').toString().trim();
-    if (directUtr.isNotEmpty && directUtr != ordId && !directUtr.startsWith('ORD') && !directUtr.startsWith('CSNJ') && !directUtr.startsWith('SUB_')) {
-      return directUtr;
-    }
-
-    // 2. Check payment_id (e.g. UTR_123456789123 -> 123456789123)
-    final pid = (o['payment_id'] ?? '').toString().trim();
-    if (pid.startsWith('UTR_')) {
-      final cleanPid = pid.substring(4).trim();
       if (cleanPid.isNotEmpty && cleanPid != ordId) return cleanPid;
     } else if (pid.isNotEmpty && pid != ordId && RegExp(r'^\d{8,18}$').hasMatch(pid)) {
       return pid;
@@ -13790,11 +13783,8 @@ class SupabaseService {
       try {
         var query = client
             .from('test_attempts')
-            .select('student_id, total_score, max_score, correct_count, accuracy_percentage, submitted_at, test_series_id');
+            .select('student_id, total_score, max_score, correct_count, accuracy_percentage, submitted_at');
 
-        if (testSeriesId != null && testSeriesId.isNotEmpty) {
-          query = query.or('test_series_id.eq.$testSeriesId,product_id.eq.$testSeriesId');
-        }
         if (timeCutoff != null) {
           query = query.gte('submitted_at', timeCutoff.toIso8601String());
         }
@@ -13805,7 +13795,7 @@ class SupabaseService {
         debugPrint('Notice filtering test_attempts: $e');
       }
 
-      if (res.isEmpty && (testSeriesId == null || testSeriesId.isEmpty) && timeCutoff == null) {
+      if (res.isEmpty) {
         try {
           final resList = await client
               .from('test_attempts')
@@ -13862,18 +13852,61 @@ class SupabaseService {
         }
       }
 
-      // Always include all registered real student profiles so every real user & avatar is represented
+      // Always include all registered real student profiles and fall back to profile practice stats
       for (var p in allProfiles) {
         if (p.id.isNotEmpty && !studentAggMap.containsKey(p.id)) {
+          final int pCorrect = p.totalCorrect;
+          final int pAttempted = p.questionsAttempted;
+          final int pIncorrect = (pAttempted - pCorrect).clamp(0, pAttempted);
+          final int estScore = pAttempted > 0 ? (pCorrect * 4 - pIncorrect).clamp(0, 999999) : 0;
+          final double pAcc = p.accuracy > 0
+              ? p.accuracy
+              : (pAttempted > 0 ? ((pCorrect / pAttempted) * 100.0).clamp(0.0, 100.0) : 0.0);
           studentAggMap[p.id] = {
             'student_id': p.id,
-            'best_score': 0,
+            'best_score': estScore,
             'max_score': exam.contains('JEE') ? 300 : 720,
-            'total_correct': 0,
-            'accuracy': 0.0,
-            'attempts_count': 0,
+            'total_correct': pCorrect,
+            'accuracy': pAcc,
+            'attempts_count': pAttempted > 0 ? 1 : 0,
           };
         }
+      }
+
+      // Merge current user's local test/practice history if remote test_attempts had no rows for them
+      if (currentUserId != null &&
+          currentUserId.isNotEmpty &&
+          (studentAggMap[currentUserId]?['attempts_count'] ?? 0) == 0) {
+        try {
+          final prefs = await SharedPreferences.getInstance();
+          final histStr = prefs.getString('cosmyra_test_attempts_history') ?? '[]';
+          final List<dynamic> histList = jsonDecode(histStr);
+          int bestLocalScore = 0;
+          int totalLocalCorrect = 0;
+          double accSum = 0;
+          int localCount = 0;
+          for (final item in histList) {
+            if (item is Map) {
+              final s = (item['total_score'] ?? item['totalScore'] ?? 0) as num;
+              final c = (item['correct_count'] ?? item['correctCount'] ?? 0) as num;
+              final a = (item['accuracy_percentage'] ?? item['accuracy'] ?? 0.0) as num;
+              if (s.toInt() > bestLocalScore) bestLocalScore = s.toInt();
+              totalLocalCorrect += c.toInt();
+              accSum += a.toDouble();
+              localCount++;
+            }
+          }
+          if (localCount > 0) {
+            studentAggMap[currentUserId] = {
+              'student_id': currentUserId,
+              'best_score': bestLocalScore,
+              'max_score': exam.contains('JEE') ? 300 : 720,
+              'total_correct': totalLocalCorrect,
+              'accuracy': (accSum / localCount).clamp(0.0, 100.0),
+              'attempts_count': localCount,
+            };
+          }
+        } catch (_) {}
       }
 
       // Build ranking items
