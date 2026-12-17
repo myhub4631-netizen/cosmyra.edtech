@@ -237,6 +237,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
     });
 
     _savePracticeSession();
+    SupabaseService.recordPracticeAnswerStats(isCorrect: isCorrect);
   }
 
   void _clearResponse() {
@@ -300,12 +301,17 @@ class _PracticeScreenState extends State<PracticeScreen> {
       timeSpentSeconds: timeSpent > 0 ? timeSpent : 1,
     );
 
-    // Save attempt to Supabase
+    final String realUserId = SupabaseService.client.auth.currentUser?.id ??
+        SupabaseService.activeUserSession?.id ??
+        'usr-current';
+
+    // Save attempt to Supabase (per-answer stats were already synced to profiles)
     SupabaseService.submitTestAttempt(
-      userId: 'usr-current',
+      userId: realUserId,
       attempt: attempt,
       questions: widget.questions,
       userAnswers: _selectedAnswers,
+      syncProfileStats: false,
     );
 
     if (mounted) {

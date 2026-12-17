@@ -4350,13 +4350,46 @@ class SupabaseService {
   }
 
   // ================= TEST ATTEMPTS & SUBMISSIONS =================
+  /// Incrementally syncs a single answered practice question to the user's `profiles` row
+  /// so the leaderboard reflects practice activity immediately even without clicking Finish.
+  static Future<void> recordPracticeAnswerStats({required bool isCorrect}) async {
+    try {
+      final String? uid = client.auth.currentUser?.id ?? activeUserSession?.id;
+      if (uid == null || uid.isEmpty || uid == 'usr-current') return;
+      final String targetUid = toValidUuid(uid);
+      final existingProf = await client
+          .from('profiles')
+          .select('questions_attempted, total_correct')
+          .eq('id', targetUid)
+          .maybeSingle();
+      if (existingProf != null) {
+        final int prevAttempted = (existingProf['questions_attempted'] as num?)?.toInt() ?? 0;
+        final int prevCorrect = (existingProf['total_correct'] as num?)?.toInt() ?? 0;
+        final int newAttempted = prevAttempted + 1;
+        final int newCorrect = prevCorrect + (isCorrect ? 1 : 0);
+        final double newAcc = newAttempted > 0 ? ((newCorrect / newAttempted) * 100.0).clamp(0.0, 100.0) : 0.0;
+        await client.from('profiles').update({
+          'questions_attempted': newAttempted,
+          'total_correct': newCorrect,
+          'accuracy': double.parse(newAcc.toStringAsFixed(1)),
+        }).eq('id', targetUid);
+      }
+    } catch (e) {
+      debugPrint('Notice recording practice answer stats: $e');
+    }
+  }
+
   static Future<bool> submitTestAttempt({
     required String userId,
     required TestAttemptModel attempt,
     required List<QuestionModel> questions,
     required Map<int, String> userAnswers,
+    bool syncProfileStats = true,
   }) async {
     try {
+      final String effectiveUserId = (userId.isEmpty || userId == 'usr-current')
+          ? (client.auth.currentUser?.id ?? activeUserSession?.id ?? userId)
+          : userId;
       // 1. Try sending to Supabase DB via RPC submit_test_attempt or table insert
       final payload = questions.asMap().entries.map((entry) {
         final idx = entry.key;
@@ -4385,7 +4418,7 @@ class SupabaseService {
       try {
         await client.from('test_attempts').insert({
           'id': toValidUuid(attempt.id),
-          'student_id': toValidUuid(userId),
+          'student_id': toValidUuid(effectiveUserId),
           'mode': 'custom_test',
           'status': 'submitted',
           'started_at': attempt.startedAt.toIso8601String(),
@@ -4404,27 +4437,29 @@ class SupabaseService {
       }
 
       // Sync aggregate practice/test stats to profiles for leaderboard & profile cards
-      try {
-        final String targetUid = toValidUuid(userId);
-        final existingProf = await client
-            .from('profiles')
-            .select('questions_attempted, total_correct')
-            .eq('id', targetUid)
-            .maybeSingle();
-        if (existingProf != null) {
-          final int prevAttempted = (existingProf['questions_attempted'] as num?)?.toInt() ?? 0;
-          final int prevCorrect = (existingProf['total_correct'] as num?)?.toInt() ?? 0;
-          final int newAttempted = prevAttempted + attempt.attemptedCount;
-          final int newCorrect = prevCorrect + attempt.correctCount;
-          final double newAcc = newAttempted > 0 ? ((newCorrect / newAttempted) * 100.0).clamp(0.0, 100.0) : 0.0;
-          await client.from('profiles').update({
-            'questions_attempted': newAttempted,
-            'total_correct': newCorrect,
-            'accuracy': newAcc,
-          }).eq('id', targetUid);
+      if (syncProfileStats && effectiveUserId.isNotEmpty && effectiveUserId != 'usr-current') {
+        try {
+          final String targetUid = toValidUuid(effectiveUserId);
+          final existingProf = await client
+              .from('profiles')
+              .select('questions_attempted, total_correct')
+              .eq('id', targetUid)
+              .maybeSingle();
+          if (existingProf != null) {
+            final int prevAttempted = (existingProf['questions_attempted'] as num?)?.toInt() ?? 0;
+            final int prevCorrect = (existingProf['total_correct'] as num?)?.toInt() ?? 0;
+            final int newAttempted = prevAttempted + attempt.attemptedCount;
+            final int newCorrect = prevCorrect + attempt.correctCount;
+            final double newAcc = newAttempted > 0 ? ((newCorrect / newAttempted) * 100.0).clamp(0.0, 100.0) : 0.0;
+            await client.from('profiles').update({
+              'questions_attempted': newAttempted,
+              'total_correct': newCorrect,
+              'accuracy': double.parse(newAcc.toStringAsFixed(1)),
+            }).eq('id', targetUid);
+          }
+        } catch (e) {
+          debugPrint('Notice syncing profile stats after attempt: $e');
         }
-      } catch (e) {
-        debugPrint('Notice syncing profile stats after attempt: $e');
       }
 
       // 2. Persist submitted attempt result and user answers in SharedPreferences
@@ -12747,6 +12782,37 @@ class SupabaseService {
         final firstTitle = items.isNotEmpty ? (items[0]['title'] ?? 'Test Series Package') : 'Test Series Package';
         EcommerceAutomationService.instance.triggerPaymentDueFlow(
           orderId: customOrderId,
+          recipientEmail: user.email,
+          userName: user.fullName,
+          phone: user.phoneNumber ?? '',
+          amountDue: totalAmount,
+          itemTitle: firstTitle.toString(),
+        );
+      } catch (e) {
+        debugPrint('Notice executing payment due automation: $e');
+      }
+    }
+
+    return {
+      'order': orderData,
+      'items': items,
+    };
+  }
+
+  /// Extract clean UTR / Transaction Reference number from order record
+  static String extractUtrNumber(Map<String, dynamic> o) {
+    final ordId = (o['order_number'] ?? o['order_id'] ?? o['id'] ?? '').toString().trim();
+
+    // 1. Check explicit UTR fields
+    final directUtr = (o['utr_number'] ?? o['payment_utr'] ?? o['utr'] ?? '').toString().trim();
+    if (directUtr.isNotEmpty && directUtr != ordId && !directUtr.startsWith('ORD') && !directUtr.startsWith('CSNJ') && !directUtr.startsWith('SUB_')) {
+      return directUtr;
+    }
+
+    // 2. Check payment_id (e.g. UTR_123456789123 -> 123456789123)
+    final pid = (o['payment_id'] ?? '').toString().trim();
+    if (pid.startsWith('UTR_')) {
+      final cleanPid = pid.substring(4).trim();
       if (cleanPid.isNotEmpty && cleanPid != ordId) return cleanPid;
     } else if (pid.isNotEmpty && pid != ordId && RegExp(r'^\d{8,18}$').hasMatch(pid)) {
       return pid;
