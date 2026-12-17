@@ -4350,29 +4350,58 @@ class SupabaseService {
   }
 
   // ================= TEST ATTEMPTS & SUBMISSIONS =================
+  /// Helper to locate the current user's row in `profiles` by ID first, then by email.
+  static Future<Map<String, dynamic>?> _findProfileRowForStats(String? userId) async {
+    final String? uid = (userId != null && userId.isNotEmpty && userId != 'usr-current' && userId != 'student_anon')
+        ? userId
+        : (client.auth.currentUser?.id ?? activeUserSession?.id);
+    if (uid != null && uid.isNotEmpty && uid != 'usr-current' && uid != 'student_anon') {
+      try {
+        final targetUid = toValidUuid(uid);
+        final byId = await client
+            .from('profiles')
+            .select('id, questions_attempted, total_correct')
+            .eq('id', targetUid)
+            .maybeSingle();
+        if (byId != null) return Map<String, dynamic>.from(byId);
+      } catch (_) {}
+    }
+
+    final String? email = (client.auth.currentUser?.email ?? activeUserSession?.email)?.trim();
+    if (email != null && email.isNotEmpty) {
+      try {
+        final byEmail = await client
+            .from('profiles')
+            .select('id, questions_attempted, total_correct')
+            .ilike('email', email)
+            .limit(1)
+            .maybeSingle();
+        if (byEmail != null) return Map<String, dynamic>.from(byEmail);
+      } catch (_) {}
+    }
+    return null;
+  }
+
   /// Incrementally syncs a single answered practice question to the user's `profiles` row
   /// so the leaderboard reflects practice activity immediately even without clicking Finish.
   static Future<void> recordPracticeAnswerStats({required bool isCorrect}) async {
     try {
-      final String? uid = client.auth.currentUser?.id ?? activeUserSession?.id;
-      if (uid == null || uid.isEmpty || uid == 'usr-current') return;
-      final String targetUid = toValidUuid(uid);
-      final existingProf = await client
-          .from('profiles')
-          .select('questions_attempted, total_correct')
-          .eq('id', targetUid)
-          .maybeSingle();
+      final existingProf = await _findProfileRowForStats(null);
       if (existingProf != null) {
+        final String targetUid = existingProf['id'].toString();
         final int prevAttempted = (existingProf['questions_attempted'] as num?)?.toInt() ?? 0;
         final int prevCorrect = (existingProf['total_correct'] as num?)?.toInt() ?? 0;
         final int newAttempted = prevAttempted + 1;
         final int newCorrect = prevCorrect + (isCorrect ? 1 : 0);
         final double newAcc = newAttempted > 0 ? ((newCorrect / newAttempted) * 100.0).clamp(0.0, 100.0) : 0.0;
+        final double roundedAcc = double.parse(newAcc.toStringAsFixed(1));
         await client.from('profiles').update({
           'questions_attempted': newAttempted,
           'total_correct': newCorrect,
-          'accuracy': double.parse(newAcc.toStringAsFixed(1)),
+          'accuracy': roundedAcc,
         }).eq('id', targetUid);
+        _cachedQuestionModels.clear();
+        _questionModelsCacheTime.clear();
       }
     } catch (e) {
       debugPrint('Notice recording practice answer stats: $e');
@@ -4437,15 +4466,11 @@ class SupabaseService {
       }
 
       // Sync aggregate practice/test stats to profiles for leaderboard & profile cards
-      if (syncProfileStats && effectiveUserId.isNotEmpty && effectiveUserId != 'usr-current') {
+      if (syncProfileStats) {
         try {
-          final String targetUid = toValidUuid(effectiveUserId);
-          final existingProf = await client
-              .from('profiles')
-              .select('questions_attempted, total_correct')
-              .eq('id', targetUid)
-              .maybeSingle();
+          final existingProf = await _findProfileRowForStats(effectiveUserId);
           if (existingProf != null) {
+            final String targetUid = existingProf['id'].toString();
             final int prevAttempted = (existingProf['questions_attempted'] as num?)?.toInt() ?? 0;
             final int prevCorrect = (existingProf['total_correct'] as num?)?.toInt() ?? 0;
             final int newAttempted = prevAttempted + attempt.attemptedCount;
