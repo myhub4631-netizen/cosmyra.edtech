@@ -3188,12 +3188,24 @@ class SupabaseService {
         return partial[0]['id'].toString();
       }
 
-      final newChapId = toValidUuid('chap_${subjectId.substring(0, 8)}_${DateTime.now().millisecondsSinceEpoch}');
+      // Search across all subjects in case chapter exists under another subject_id
+      final globalMatch = await client
+          .from('chapters')
+          .select('id')
+          .ilike('name', '%$nameToSearch%')
+          .limit(1);
+
+      if (globalMatch != null && (globalMatch as List).isNotEmpty) {
+        return globalMatch[0]['id'].toString();
+      }
+
+      final ts = DateTime.now().microsecondsSinceEpoch;
+      final newChapId = toValidUuid('chap_${subjectId.substring(0, 8)}_$ts');
       await client.from('chapters').insert({
         'id': newChapId,
         'subject_id': subjectId,
         'name': nameToSearch,
-        'code': 'CHAP_${DateTime.now().millisecondsSinceEpoch}',
+        'code': 'CHAP_$ts',
         'is_active': true,
         'display_order': 99,
       });
@@ -3201,6 +3213,20 @@ class SupabaseService {
     } catch (e) {
       debugPrint('Notice in getOrCreateValidChapterId: $e');
     }
+    try {
+      final fallbackBySubj = await client
+          .from('chapters')
+          .select('id')
+          .eq('subject_id', subjectId)
+          .limit(1);
+      if (fallbackBySubj != null && (fallbackBySubj as List).isNotEmpty) {
+        return fallbackBySubj[0]['id'].toString();
+      }
+      final anyChap = await client.from('chapters').select('id').limit(1);
+      if (anyChap != null && (anyChap as List).isNotEmpty) {
+        return anyChap[0]['id'].toString();
+      }
+    } catch (_) {}
     return 'b1111111-1111-1111-1111-111111111111';
   }
 

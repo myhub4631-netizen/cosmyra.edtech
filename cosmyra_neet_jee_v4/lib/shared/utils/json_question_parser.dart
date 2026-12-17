@@ -48,17 +48,22 @@ class JsonQuestionParser {
           .toString()
           .trim();
 
-      final List<String> opts = _extractOptions(q);
-      final int correctIdx = _extractCorrectIndex(q, opts);
+      final extracted = _extractOptionsAndImages(q);
+      final List<String> opts = extracted['options'] as List<String>;
+      final List<String?> optImgs = extracted['images'] as List<String?>;
+      final List<dynamic> optIds = extracted['ids'] as List<dynamic>;
+      final int? mapCorrectIdx = extracted['isCorrectIndex'] as int?;
+      final int correctIdx = mapCorrectIdx ?? _extractCorrectIndex(q, opts, optIds);
       final String difficulty = _normalizeDifficulty(q['difficulty']);
 
       normalized.add({
         'id': '',
         'is_json_import': true,
-        'question_number': i + 1,
+        'question_number': q['question_number'] ?? q['questionNumber'] ?? (i + 1),
         'question_text': qText,
         'question_image': (q['question_image'] ?? q['questionImage'])?.toString(),
         'options': opts,
+        'option_images': optImgs,
         'correct_option_index': correctIdx,
         'explanation': (q['explanation'] ?? q['solution'] ?? '').toString().trim(),
         'solution_video_url': (q['solution_video_url'] ?? q['solutionVideoUrl'])?.toString(),
@@ -69,20 +74,43 @@ class JsonQuestionParser {
         'subject': (q['subject'] ?? defaultSubject).toString().trim().isNotEmpty
             ? (q['subject'] ?? defaultSubject).toString().trim()
             : defaultSubject,
-        'chapter': (q['chapter'] ?? '').toString().trim(),
+        'chapter': (q['chapter'] ?? q['chapterTopic'] ?? '').toString().trim(),
+        'chapter_id': (q['chapter_id'] ?? q['chapterId'] ?? '').toString().trim(),
         'topic': (q['topic'] ?? '').toString().trim(),
+        'topic_id': (q['topic_id'] ?? q['topicId'] ?? '').toString().trim(),
       });
     }
 
     return normalized;
   }
 
-  static List<String> _extractOptions(Map<String, dynamic> q) {
+  static Map<String, dynamic> _extractOptionsAndImages(Map<String, dynamic> q) {
     final List<String> opts = [];
+    final List<String?> imgs = [];
+    final List<dynamic> ids = [];
+    int? isCorrectIndex;
+
     final rawOpts = q['options'];
     if (rawOpts is List) {
-      for (final o in rawOpts) {
-        opts.add(o?.toString().trim() ?? '');
+      for (int idx = 0; idx < rawOpts.length; idx++) {
+        final o = rawOpts[idx];
+        if (o is Map) {
+          final text = (o['text'] ?? o['label'] ?? o['value'] ?? o['option'] ?? o['title'] ?? '').toString().trim();
+          final rawImg = o['image'] ?? o['image_url'] ?? o['imageUrl'];
+          final String? img = (rawImg != null && rawImg.toString().trim().isNotEmpty && rawImg.toString().trim().toLowerCase() != 'null')
+              ? rawImg.toString().trim()
+              : null;
+          opts.add(text);
+          imgs.add(img);
+          ids.add(o['id']);
+          if (o['is_correct'] == true || o['isCorrect'] == true) {
+            isCorrectIndex = idx;
+          }
+        } else {
+          opts.add(o?.toString().trim() ?? '');
+          imgs.add(null);
+          ids.add(null);
+        }
       }
     } else {
       final keys = [
@@ -100,15 +128,25 @@ class JsonQuestionParser {
           }
         }
         opts.add(val);
+        imgs.add(null);
+        ids.add(null);
       }
     }
+
     while (opts.length < 4) {
       opts.add('');
+      imgs.add(null);
+      ids.add(null);
     }
-    return opts.sublist(0, 4);
+    return {
+      'options': opts.sublist(0, 4),
+      'images': imgs.sublist(0, 4),
+      'ids': ids.sublist(0, 4),
+      'isCorrectIndex': isCorrectIndex,
+    };
   }
 
-  static int _extractCorrectIndex(Map<String, dynamic> q, List<String> opts) {
+  static int _extractCorrectIndex(Map<String, dynamic> q, List<String> opts, List<dynamic> optIds) {
     final rawIdx = q['correct_option_index'] ?? q['correctOptionIndex'];
     if (rawIdx is num) {
       final idx = rawIdx.toInt();
@@ -118,8 +156,17 @@ class JsonQuestionParser {
       if (parsed != null && parsed >= 0 && parsed < opts.length) return parsed;
     }
 
+    final rawOptId = q['correct_option_id'] ?? q['correctOptionId'];
+    if (rawOptId != null) {
+      final idMatch = optIds.indexWhere((id) => id != null && id.toString() == rawOptId.toString());
+      if (idMatch != -1) return idMatch;
+    }
+
     final rawAns = (q['correct_answer'] ?? q['correctAnswer'] ?? q['answer'] ?? '').toString().trim();
     if (rawAns.isEmpty) return -1;
+
+    final idMatch = optIds.indexWhere((id) => id != null && id.toString().toLowerCase() == rawAns.toLowerCase());
+    if (idMatch != -1) return idMatch;
 
     final lower = rawAns.toLowerCase();
     if (lower == 'a' || lower == 'option a' || lower == '1' || lower == 'option 1') return 0;
@@ -127,8 +174,7 @@ class JsonQuestionParser {
     if (lower == 'c' || lower == 'option c' || lower == '3' || lower == 'option 3') return 2;
     if (lower == 'd' || lower == 'option d' || lower == '4' || lower == 'option 4') return 3;
 
-    final matchIdx = opts.indexWhere((o) => o.toLowerCase() == lower);
-    return matchIdx;
+    return opts.indexWhere((o) => o.toLowerCase() == lower);
   }
 
   static String _normalizeDifficulty(dynamic raw) {

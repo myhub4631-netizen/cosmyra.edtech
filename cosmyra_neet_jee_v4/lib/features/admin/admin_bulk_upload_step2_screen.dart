@@ -634,12 +634,16 @@ class _AdminBulkUploadStep2ScreenState extends State<AdminBulkUploadStep2Screen>
       for (int idx = 0; idx < preselectedRaw.length; idx++) {
         final qMap = Map<String, dynamic>.from(preselectedRaw[idx] as Map);
         final opts = SupabaseService.parseOptionsFromQuestionMap(qMap);
-        final List<String?> optImgs = [
-          qMap['option_image_1'] ?? qMap['option_1_image'] ?? qMap['optionImage1'],
-          qMap['option_image_2'] ?? qMap['option_2_image'] ?? qMap['optionImage2'],
-          qMap['option_image_3'] ?? qMap['option_3_image'] ?? qMap['optionImage3'],
-          qMap['option_image_4'] ?? qMap['option_4_image'] ?? qMap['optionImage4'],
-        ];
+        final rawOptImgs = qMap['option_images'] ?? qMap['optionImages'];
+        final List<String?> optImgs = rawOptImgs is List
+            ? List<String?>.from(rawOptImgs.map((e) => e?.toString()))
+            : [
+                qMap['option_image_1'] ?? qMap['option_1_image'] ?? qMap['optionImage1'],
+                qMap['option_image_2'] ?? qMap['option_2_image'] ?? qMap['optionImage2'],
+                qMap['option_image_3'] ?? qMap['option_3_image'] ?? qMap['optionImage3'],
+                qMap['option_image_4'] ?? qMap['option_4_image'] ?? qMap['optionImage4'],
+              ];
+        while (optImgs.length < 4) optImgs.add(null);
 
         int correctIdx = -1;
         if (qMap['correct_option_index'] != null) {
@@ -3705,13 +3709,18 @@ class _AdminBulkUploadStep2ScreenState extends State<AdminBulkUploadStep2Screen>
         final qMap = parsed[i];
         final opts = List<String>.from(qMap['options'] as List);
         while (opts.length < 4) opts.add('');
+        final rawOptImgs = qMap['option_images'] ?? qMap['optionImages'];
+        final List<String?> optImgs = rawOptImgs is List
+            ? List<String?>.from(rawOptImgs.map((e) => e?.toString()))
+            : <String?>[null, null, null, null];
+        while (optImgs.length < 4) optImgs.add(null);
         imported.add(QuestionItemData(
           id: 'q_json_${DateTime.now().millisecondsSinceEpoch}_$i',
           number: i + 1,
           text: (qMap['question_text'] ?? '').toString(),
           questionImage: qMap['question_image']?.toString(),
           options: opts,
-          optionImages: const [null, null, null, null],
+          optionImages: optImgs,
           correctOptionIndex: (qMap['correct_option_index'] as num?)?.toInt() ?? -1,
           explanation: (qMap['explanation'] ?? '').toString(),
           solutionVideoUrl: qMap['solution_video_url']?.toString(),
