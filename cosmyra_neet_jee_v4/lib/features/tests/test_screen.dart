@@ -7,6 +7,7 @@ import '../../shared/widgets/latex_view.dart';
 import '../../shared/widgets/smart_image.dart';
 import '../../shared/utils/question_copy_helper.dart';
 import '../../core/services/supabase_service.dart';
+import '../../core/services/leaderboard_scoring_service.dart';
 import '../../core/services/analytics_service.dart';
 import '../../shared/utils/neet_subject_helper.dart';
 import 'test_result_screen.dart';
@@ -253,17 +254,26 @@ class _CustomTestScreenState extends State<CustomTestScreen> {
     setState(() => _isSubmitting = true);
     _timer?.cancel();
 
-    // Calculate Test Score (+4 for correct, -1 for incorrect)
+    // Calculate Test Score (NTA / JEE Advanced marking; negative total score allowed)
     int correct = 0;
     int incorrect = 0;
     double score = 0.0;
+    final List<String> correctQuestionIds = [];
+    final Map<String, double> subjectScores = {};
 
     for (int i = 0; i < widget.questions.length; i++) {
       final q = widget.questions[i];
       final userAns = _userAnswers[i];
+      final double posMark = q.marks > 0 ? q.marks : 4.0;
+      final double negMark = q.negativeMarks.abs();
+      final String subj = q.subjectId.isNotEmpty
+          ? NeetSubjectHelper.getSubjectNameFromId(q.subjectId)
+          : 'Physics';
 
       if (userAns != null && userAns.isNotEmpty) {
         bool isCorrect = false;
+        double qDelta = 0.0;
+
         if (q.qType == 'numerical') {
           final expected = (q.numericalAnswer ?? '').trim();
           if (expected.isNotEmpty) {
@@ -275,6 +285,32 @@ class _CustomTestScreenState extends State<CustomTestScreen> {
               isCorrect = userAns.trim().toLowerCase() == expected.toLowerCase();
             }
           }
+          qDelta = isCorrect ? posMark : -negMark;
+        } else if (q.qType == 'multi_correct' || q.qType == 'multiple_correct' || q.qType == 'multiple') {
+          final correctOpts = q.options.where((o) => o.isCorrect).toList();
+          int selectedCorrectCount = 0;
+          bool selectedAnyWrong = false;
+          for (final opt in q.options) {
+            final optKey = (opt.id.isNotEmpty) ? opt.id : 'opt_${q.id}_${opt.optionIndex}';
+            final optLetter = String.fromCharCode(65 + opt.optionIndex);
+            if (_isOptSelected(userAns, optKey, optLetter, opt.optionText, opt.optionIndex)) {
+              if (opt.isCorrect) {
+                selectedCorrectCount++;
+              } else {
+                selectedAnyWrong = true;
+              }
+            }
+          }
+          if (selectedAnyWrong) {
+            isCorrect = false;
+            qDelta = -negMark;
+          } else if (correctOpts.isNotEmpty && selectedCorrectCount == correctOpts.length) {
+            isCorrect = true;
+            qDelta = posMark;
+          } else if (selectedCorrectCount > 0) {
+            isCorrect = false;
+            qDelta = selectedCorrectCount.toDouble();
+          }
         } else {
           final matchedOpt = q.options.firstWhere(
             (opt) {
@@ -285,14 +321,16 @@ class _CustomTestScreenState extends State<CustomTestScreen> {
             orElse: () => QuestionOptionModel(id: '', questionId: '', optionIndex: 0, optionText: '', isCorrect: false),
           );
           isCorrect = matchedOpt.isCorrect;
+          qDelta = isCorrect ? posMark : -negMark;
         }
 
+        score += qDelta;
+        subjectScores[subj] = (subjectScores[subj] ?? 0.0) + qDelta;
         if (isCorrect) {
           correct++;
-          score += q.marks;
+          correctQuestionIds.add(q.id);
         } else {
           incorrect++;
-          score -= q.negativeMarks;
         }
       }
     }
@@ -347,6 +385,21 @@ class _CustomTestScreenState extends State<CustomTestScreen> {
         attempt: attempt,
         questions: widget.questions,
         userAnswers: _userAnswers,
+        syncProfileStats: false,
+      );
+      final String examHint = currentTitle.toUpperCase().contains('ADV')
+          ? 'JEE Advanced'
+          : (currentTitle.toUpperCase().contains('JEE') ? 'JEE Main' : 'NEET');
+      await LeaderboardScoringService.recordSubmittedMockTest(
+        userId: currentUserId,
+        exam: examHint,
+        score: score,
+        maxScore: calculatedMaxMarks,
+        attemptedCount: attempted,
+        correctCount: correct,
+        incorrectCount: incorrect,
+        correctQuestionIds: correctQuestionIds,
+        subjectScores: subjectScores,
       );
       AnalyticsService.instance.logTestSubmit(
         testId: templateId,

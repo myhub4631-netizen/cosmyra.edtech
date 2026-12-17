@@ -12,6 +12,7 @@ import '../../models/models.dart';
 import '../../models/pyq_models.dart';
 import '../../models/landing_page_config_model.dart';
 import 'supabase_question_mapper.dart';
+import 'leaderboard_scoring_service.dart';
 import '../../shared/utils/neet_subject_helper.dart';
 import '../../shared/widgets/latex_view.dart';
 import 'ecommerce_automation_service.dart';
@@ -12734,7 +12735,6 @@ class SupabaseService {
       debugPrint('Notice inserting order items: $itErr');
     }
 
-    // 3. Multi-channel backup insert to notification_logs
     try {
       await client.from('notification_logs').insert({
         'user_id': profileUserId,
@@ -13899,9 +13899,10 @@ class SupabaseService {
         }
       }
 
-      // Fetch all registered user profiles to resolve real names & avatars
+      // Fetch all registered user profiles and per-user leaderboard scoring ledger
       final allProfiles = await fetchAllProfiles();
-      final profileMap = {for (var p in allProfiles) p.id: p};
+      final allLedgerStats = await LeaderboardScoringService.fetchAllUserStats();
+      final String examBucket = LeaderboardScoringService.normalizeExamBucket(exam);
       final activeUser = client.auth.currentUser;
       final activeUserMeta = activeUser?.userMetadata;
       final activeGoogleAvatar = (activeUserMeta?['avatar_url'] ??
@@ -13910,106 +13911,21 @@ class SupabaseService {
               activeUserMeta?['avatar'])
           ?.toString();
 
-      // Group attempts by student_id
-      final Map<String, Map<String, dynamic>> studentAggMap = {};
-
-      for (var row in res) {
-        final sId = row['student_id']?.toString() ?? '';
-        if (sId.isEmpty) continue;
-
-        final score = (row['total_score'] as num?)?.toInt() ?? 0;
-        final maxScore = (row['max_score'] as num?)?.toInt() ?? 720;
-        final correct = (row['correct_count'] as num?)?.toInt() ?? 0;
-        final accuracy = (row['accuracy_percentage'] as num?)?.toDouble() ?? 85.0;
-
-        if (!studentAggMap.containsKey(sId)) {
-          studentAggMap[sId] = {
-            'student_id': sId,
-            'best_score': score,
-            'max_score': maxScore,
-            'total_correct': correct,
-            'accuracy': accuracy,
-            'attempts_count': 1,
-          };
-        } else {
-          final existing = studentAggMap[sId]!;
-          if (score > (existing['best_score'] as int)) {
-            existing['best_score'] = score;
-            existing['max_score'] = maxScore;
-          }
-          existing['total_correct'] = (existing['total_correct'] as int) + correct;
-          existing['accuracy'] = (((existing['accuracy'] as double) + accuracy) / 2);
-          existing['attempts_count'] = (existing['attempts_count'] as int) + 1;
-        }
-      }
-
-      // Always include all registered real student profiles and fall back to profile practice stats
-      for (var p in allProfiles) {
-        if (p.id.isNotEmpty && !studentAggMap.containsKey(p.id)) {
-          final int pCorrect = p.totalCorrect;
-          final int pAttempted = p.questionsAttempted;
-          final int pIncorrect = (pAttempted - pCorrect).clamp(0, pAttempted);
-          final int estScore = pAttempted > 0 ? (pCorrect * 4 - pIncorrect).clamp(0, 999999) : 0;
-          final double pAcc = p.accuracy > 0
-              ? p.accuracy
-              : (pAttempted > 0 ? ((pCorrect / pAttempted) * 100.0).clamp(0.0, 100.0) : 0.0);
-          studentAggMap[p.id] = {
-            'student_id': p.id,
-            'best_score': estScore,
-            'max_score': exam.contains('JEE') ? 300 : 720,
-            'total_correct': pCorrect,
-            'accuracy': pAcc,
-            'attempts_count': pAttempted > 0 ? 1 : 0,
-          };
-        }
-      }
-
-      // Merge current user's local test/practice history if remote test_attempts had no rows for them
-      if (currentUserId != null &&
-          currentUserId.isNotEmpty &&
-          (studentAggMap[currentUserId]?['attempts_count'] ?? 0) == 0) {
-        try {
-          final prefs = await SharedPreferences.getInstance();
-          final histStr = prefs.getString('cosmyra_test_attempts_history') ?? '[]';
-          final List<dynamic> histList = jsonDecode(histStr);
-          int bestLocalScore = 0;
-          int totalLocalCorrect = 0;
-          double accSum = 0;
-          int localCount = 0;
-          for (final item in histList) {
-            if (item is Map) {
-              final s = (item['total_score'] ?? item['totalScore'] ?? 0) as num;
-              final c = (item['correct_count'] ?? item['correctCount'] ?? 0) as num;
-              final a = (item['accuracy_percentage'] ?? item['accuracy'] ?? 0.0) as num;
-              if (s.toInt() > bestLocalScore) bestLocalScore = s.toInt();
-              totalLocalCorrect += c.toInt();
-              accSum += a.toDouble();
-              localCount++;
-            }
-          }
-          if (localCount > 0) {
-            studentAggMap[currentUserId] = {
-              'student_id': currentUserId,
-              'best_score': bestLocalScore,
-              'max_score': exam.contains('JEE') ? 300 : 720,
-              'total_correct': totalLocalCorrect,
-              'accuracy': (accSum / localCount).clamp(0.0, 100.0),
-              'attempts_count': localCount,
-            };
-          }
-        } catch (_) {}
-      }
-
-      // Build ranking items
+      // Build ranking items directly from allProfiles + authoritative ledger
       final List<Map<String, dynamic>> studentList = [];
 
-      studentAggMap.forEach((sId, data) {
-        final profile = profileMap[sId];
-        var studentName = (profile?.fullName != null && profile!.fullName.trim().isNotEmpty) ? profile.fullName.trim() : '';
-        var avatar = profile?.avatarUrl ?? '';
+      for (final profile in allProfiles) {
+        final sId = profile.id;
+        if (sId.isEmpty) continue;
 
-        if ((studentName.isEmpty || avatar.isEmpty) &&
-            (sId == currentUserId || sId == activeUserSession?.id || sId == activeUser?.id)) {
+        var studentName = profile.fullName.trim();
+        var avatar = profile.avatarUrl ?? '';
+        final bool isMe = (currentUserId != null && sId == currentUserId) ||
+            (activeUserSession?.email != null &&
+                activeUserSession!.email.isNotEmpty &&
+                profile.email.toLowerCase() == activeUserSession!.email.toLowerCase());
+
+        if ((studentName.isEmpty || avatar.isEmpty) && isMe) {
           if (studentName.isEmpty) {
             studentName = activeUserSession?.fullName ??
                 (activeUserMeta?['full_name'] ?? activeUserMeta?['name'])?.toString() ??
@@ -14020,43 +13936,85 @@ class SupabaseService {
             avatar = activeUserSession?.avatarUrl ?? activeGoogleAvatar ?? '';
           }
         }
-
         if (studentName.isEmpty) {
           studentName = 'Student ${studentList.length + 1}';
         }
 
-        final bestScore = data['best_score'] as int;
-        final maxS = data['max_score'] as int;
-        final totalCorrect = data['total_correct'] as int;
-        // Points system: 10 points awarded for every correct question
-        final points = totalCorrect * 10;
-        final accuracy = (data['accuracy'] as double).clamp(0.0, 100.0);
+        final Map<String, dynamic>? ledger = allLedgerStats[sId];
+        int points = 0;
+        if (ledger != null) {
+          final tp = timePeriod.toLowerCase();
+          if (tp == 'daily' || tp == 'day') {
+            points = (ledger['daily_pts'] as num?)?.toInt() ?? 0;
+          } else if (tp == 'weekly' || tp == 'week') {
+            points = (ledger['weekly_pts'] as num?)?.toInt() ?? 0;
+          } else if (tp == 'monthly' || tp == 'month') {
+            points = (ledger['monthly_pts'] as num?)?.toInt() ?? 0;
+          } else {
+            points = (ledger['all_time_pts'] as num?)?.toInt() ?? 0;
+          }
+        }
+
+        // Marks & Ranks: Average test score in respective exam (submitted Mock Tests / Test Series ONLY)
+        double avgScore = 0.0;
+        int maxS = examBucket == 'NEET' ? 720 : (examBucket == 'JEE Advanced' ? 360 : 300);
+        int totalCorrect = profile.totalCorrect;
+        int incorrectCount = (profile.questionsAttempted - profile.totalCorrect).clamp(0, profile.questionsAttempted);
+        double accuracy = profile.accuracy.clamp(0.0, 100.0);
+        Map<String, dynamic> subjectTotals = {};
+
+        final dynamic examStatsRaw = ledger?['exam_test_stats'];
+        if (examStatsRaw is Map && examStatsRaw[examBucket] is Map) {
+          final exMap = Map<String, dynamic>.from(examStatsRaw[examBucket] as Map);
+          avgScore = (exMap['avg_score'] as num?)?.toDouble() ?? 0.0;
+          maxS = (exMap['max_score'] as num?)?.toInt() ?? maxS;
+          final int exCorr = (exMap['total_correct'] as num?)?.toInt() ?? 0;
+          final int exAtt = (exMap['total_attempted'] as num?)?.toInt() ?? 0;
+          final int exInc = (exMap['total_incorrect'] as num?)?.toInt() ?? 0;
+          if (!isPointsMode) {
+            totalCorrect = exCorr;
+            incorrectCount = exInc;
+            accuracy = exAtt > 0 ? ((exCorr / exAtt) * 100.0).clamp(0.0, 100.0) : 0.0;
+          }
+          if (exMap['subject_totals'] is Map) {
+            subjectTotals = Map<String, dynamic>.from(exMap['subject_totals'] as Map);
+          }
+        } else if (!isPointsMode) {
+          accuracy = 0.0;
+          totalCorrect = 0;
+          incorrectCount = 0;
+        }
 
         studentList.add({
           'id': sId,
           'name': studentName,
           'avatar': avatar,
-          'score': bestScore,
+          'score': isPointsMode ? points : avgScore.round(),
+          'avg_score': avgScore,
           'max_score': maxS,
           'correct_count': totalCorrect,
+          'incorrect_count': incorrectCount,
           'accuracy': accuracy,
           'points': points,
-          'target': profile?.targetExam ?? exam,
-          'is_current_user': currentUserId != null && sId == currentUserId,
+          'subject_totals': subjectTotals,
+          'target': profile.targetExam,
+          'is_current_user': isMe,
           'rank_change': 0,
           'isVerified': true,
         });
-      });
+      }
 
-      // Sort by Points or Best Score
+      // Sort by Points (with accuracy tie-breaker) OR Avg Test Score (with exam-pattern tie-breakers)
       if (isPointsMode) {
-        studentList.sort((a, b) => (b['points'] as int).compareTo(a['points'] as int));
-      } else {
         studentList.sort((a, b) {
-          final c = (b['score'] as int).compareTo(a['score'] as int);
+          final c = (b['points'] as int).compareTo(a['points'] as int);
           if (c != 0) return c;
-          return (b['points'] as int).compareTo(a['points'] as int);
+          final accC = (b['accuracy'] as double).compareTo(a['accuracy'] as double);
+          if (accC != 0) return accC;
+          return (a['name'] as String).compareTo(b['name'] as String);
         });
+      } else {
+        studentList.sort((a, b) => LeaderboardScoringService.compareMarksEntries(a, b, examBucket));
       }
 
       // Assign ranks 1..N

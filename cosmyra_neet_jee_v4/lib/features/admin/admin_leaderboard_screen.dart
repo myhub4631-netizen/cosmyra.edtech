@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../models/models.dart';
 import '../../core/services/supabase_service.dart';
+import '../../core/services/leaderboard_scoring_service.dart';
 import '../../shared/widgets/app_avatar.dart';
 
 class AdminLeaderboardScreen extends StatefulWidget {
@@ -432,6 +433,154 @@ class _AdminLeaderboardScreenState extends State<AdminLeaderboardScreen> {
                 );
               }
             },
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            children: [
+              OutlinedButton.icon(
+                onPressed: _showScoringConfigDialog,
+                icon: const Icon(Icons.tune_rounded, size: 16),
+                label: const Text('Configure Points & Cooldown Rules'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFF4F46E5),
+                  side: const BorderSide(color: Color(0xFF4F46E5)),
+                ),
+              ),
+              OutlinedButton.icon(
+                onPressed: _confirmResetAllStats,
+                icon: const Icon(Icons.restart_alt_rounded, size: 16),
+                label: const Text('Reset All Users Stats'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFFDC2626),
+                  side: const BorderSide(color: Color(0xFFDC2626)),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _showScoringConfigDialog() async {
+    final cfg = await LeaderboardScoringService.getScoringConfig();
+    if (!mounted) return;
+    final ptsCtrl = TextEditingController(text: cfg['points_per_correct'].toString());
+    final wrongCtrl = TextEditingController(text: cfg['points_per_wrong'].toString());
+    final coolCtrl = TextEditingController(text: cfg['repeat_cooldown_hours'].toString());
+
+    await showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Points & Marking System Rules'),
+        content: SizedBox(
+          width: 400,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: ptsCtrl,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(labelText: 'Points per Correct Answer (Default: 10)'),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: wrongCtrl,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(labelText: 'Points per Wrong Answer (Default: 0)'),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: coolCtrl,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(labelText: 'Repeat Question Cooldown Hours (Default: 24)'),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          ElevatedButton(
+            onPressed: () async {
+              await LeaderboardScoringService.saveScoringConfig(
+                pointsPerCorrect: int.tryParse(ptsCtrl.text.trim()) ?? 10,
+                pointsPerWrong: int.tryParse(wrongCtrl.text.trim()) ?? 0,
+                repeatCooldownHours: int.tryParse(coolCtrl.text.trim()) ?? 24,
+              );
+              if (ctx.mounted) Navigator.pop(ctx);
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Scoring rules saved!'), backgroundColor: Color(0xFF16A34A)),
+                );
+              }
+            },
+            child: const Text('Save Rules'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _confirmResetAllStats() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Reset All Leaderboard Stats?'),
+        content: const Text('This will reset all users\' points, test averages, attempts, and ranks to 0.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFDC2626), foregroundColor: Colors.white),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Reset All to 0'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await LeaderboardScoringService.resetAllUsersLeaderboardStats();
+      await _loadLeaderboardSettings();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('All user leaderboard stats reset to 0.'), backgroundColor: Color(0xFF16A34A)),
+        );
+      }
+    }
+  }
+
+  Future<void> _showAdjustUserPointsDialog(Map<String, dynamic> item) async {
+    final uid = (item['id'] ?? '').toString();
+    if (uid.isEmpty) return;
+    final deltaCtrl = TextEditingController(text: '50');
+    await showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('Adjust Points: ${item['name'] ?? 'Student'}'),
+        content: TextField(
+          controller: deltaCtrl,
+          keyboardType: const TextInputType.numberWithOptions(signed: true),
+          decoration: const InputDecoration(labelText: 'Bonus / Deduction Points (e.g. 50 or -20)'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () async {
+              await LeaderboardScoringService.adminAdjustUserPoints(userId: uid, deltaPoints: 0, resetUser: true);
+              if (ctx.mounted) Navigator.pop(ctx);
+              await _loadLeaderboardSettings();
+            },
+            child: const Text('Reset User to 0', style: TextStyle(color: Color(0xFFDC2626))),
+          ),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          ElevatedButton(
+            onPressed: () async {
+              final delta = int.tryParse(deltaCtrl.text.trim()) ?? 0;
+              await LeaderboardScoringService.adminAdjustUserPoints(userId: uid, deltaPoints: delta);
+              if (ctx.mounted) Navigator.pop(ctx);
+              await _loadLeaderboardSettings();
+            },
+            child: const Text('Apply'),
           ),
         ],
       ),
@@ -938,6 +1087,11 @@ class _AdminLeaderboardScreenState extends State<AdminLeaderboardScreen> {
                               });
                               _saveSettings();
                             },
+                          ),
+                          IconButton(
+                            tooltip: 'Adjust / Reset Points',
+                            icon: const Icon(Icons.tune_rounded, size: 18, color: Color(0xFF4F46E5)),
+                            onPressed: () => _showAdjustUserPointsDialog(item),
                           ),
                           IconButton(
                             tooltip: 'Delete Entry',

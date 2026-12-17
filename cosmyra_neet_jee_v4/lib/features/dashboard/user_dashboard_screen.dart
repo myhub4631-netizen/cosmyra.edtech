@@ -111,7 +111,7 @@ class _UserDashboardScreenState extends State<UserDashboardScreen> {
 
       final result = await SupabaseService.fetchRealLeaderboardRankings(
         exam: examKey,
-        isPointsMode: false,
+        isPointsMode: true,
         currentUserId: _currentUserProfile.id,
         timePeriod: periodStr,
       );

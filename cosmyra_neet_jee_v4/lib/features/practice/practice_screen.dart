@@ -8,6 +8,7 @@ import '../../shared/widgets/smart_image.dart';
 import '../../shared/services/audio_feedback_service.dart';
 import '../../shared/utils/question_copy_helper.dart';
 import '../../core/services/supabase_service.dart';
+import '../../core/services/leaderboard_scoring_service.dart';
 import '../../shared/utils/neet_subject_helper.dart';
 import '../tests/test_result_screen.dart';
 
@@ -237,7 +238,10 @@ class _PracticeScreenState extends State<PracticeScreen> {
     });
 
     _savePracticeSession();
-    SupabaseService.recordPracticeAnswerStats(isCorrect: isCorrect);
+    LeaderboardScoringService.recordPracticeQuestion(
+      questionId: widget.questions[_currentIndex].id,
+      isCorrect: isCorrect,
+    );
   }
 
   void _clearResponse() {
